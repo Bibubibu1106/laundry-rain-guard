@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- 顶部栏：地点 + 晾晒状态 + 刷新按钮 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_location"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="📍 黄浦区人民广场"
+            android:textColor="#F8FAFC"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_status_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="🌧️ 有雨快收衣"
+            android:textColor="#FCA5A5"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_btn_refresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="6dp"
+            android:paddingEnd="4dp"
+            android:text="🔄 刷新"
+            android:textColor="#38BDF8"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 中部：未来 6 小时逐时天气变化 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="4dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:weightSum="6">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:id="@+id/h0_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="现在" android:textColor="#94A3B8" android:textSize="10sp" />
+            <TextView android:id="@+id/h0_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌦️" android:textSize="16sp" />
+            <TextView android:id="@+id/h0_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="17°" android:textColor="#F8FAFC" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/h0_prob" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧69%" android:textColor="#38BDF8" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:id="@+id/h1_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="15:00" android:textColor="#94A3B8" android:textSize="10sp" />
+            <TextView android:id="@+id/h1_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⛅" android:textSize="16sp" />
+            <TextView android:id="@+id/h1_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="19°" android:textColor="#F8FAFC" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/h1_prob" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧35%" android:textColor="#38BDF8" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:id="@+id/h2_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="16:00" android:textColor="#94A3B8" android:textSize="10sp" />
+            <TextView android:id="@+id/h2_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⛅" android:textSize="16sp" />
+            <TextView android:id="@+id/h2_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="19°" android:textColor="#F8FAFC" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/h2_prob" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧25%" android:textColor="#38BDF8" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:id="@+id/h3_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="17:00" android:textColor="#94A3B8" android:textSize="10sp" />
+            <TextView android:id="@+id/h3_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="☁️" android:textSize="16sp" />
+            <TextView android:id="@+id/h3_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="18°" android:textColor="#F8FAFC" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/h3_prob" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧25%" android:textColor="#38BDF8" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:id="@+id/h4_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="18:00" android:textColor="#94A3B8" android:textSize="10sp" />
+            <TextView android:id="@+id/h4_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌦️" android:textSize="16sp" />
+            <TextView android:id="@+id/h4_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="18°" android:textColor="#F8FAFC" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/h4_prob" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧46%" android:textColor="#FCA5A5" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:id="@+id/h5_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="19:00" android:textColor="#94A3B8" android:textSize="10sp" />
+            <TextView android:id="@+id/h5_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌧️" android:textSize="16sp" />
+            <TextView android:id="@+id/h5_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="17°" android:textColor="#F8FAFC" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/h5_prob" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧65%" android:textColor="#FCA5A5" android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 底部提示行 -->
+    <TextView
+        android:id="@+id/widget_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:text="💡 今晚有雨切勿过夜外晾 · 明日周六大雨 · 下周一推荐洗晒"
+        android:textColor="#CBD5E1"
+        android:textSize="10sp" />
+</LinearLayout>

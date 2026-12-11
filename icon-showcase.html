@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方案 G3 精修美化版：4种观景玻璃窗细节对比</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #f8fafc 100%);
+      color: #1e293b;
+      padding: 22px 16px;
+      min-height: 100vh;
+    }
+    h1 { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; text-align: center; }
+    .sub { font-size: 0.82rem; color: #64748b; text-align: center; margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid #ffffff;
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(100, 140, 180, 0.10);
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 12px;
+    }
+    .icon-box {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.22);
+      margin-bottom: 12px;
+    }
+    .title { font-size: 0.92rem; font-weight: 800; margin-bottom: 4px; text-align: center; }
+    .desc { font-size: 0.75rem; color: #64748b; text-align: center; line-height: 1.45; }
+    .notify-mock {
+      margin-top: 12px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(203, 213, 225, 0.6);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notify-mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .notify-text {
+      font-size: 0.7rem;
+      line-height: 1.35;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <h1>🪟 方案 G3 深度美化：4款「观景玻璃窗」精修细节</h1>
+  <p class="sub">优化了窗框层次、玻璃高光斜射、立体水珠与微风白衬衫的圆润度</p>
+
+  <div class="grid">
+    <!-- G3-1：全景圆角玻璃窗（去掉挡住衣服的十字横竖线，视野最通透，左上角保留精致窗格折光） -->
+    <div class="card" style="border: 2px solid #38bdf8;">
+      <span class="badge" style="background:#bae6fd;color:#0369a1;">精修主推 · G3-1</span>
+      <div class="icon-box">
+        <svg width="120" height="120" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+          <!-- 外层柔和冰蓝窗框底 -->
+          <rect width="108" height="108" fill="#E0F2FE"/>
+          <!-- 窗外天空背景（清透晴空蓝双层渐变感） -->
+          <rect x="10" y="10" width="88" height="88" rx="22" fill="#7DD3FC"/>
+          <path d="M10,64 Q54,48 98,60 L98,76 A22,22 0 0,1 76,98 L32,98 A22,22 0 0,1 10,76 Z" fill="#38BDF8" opacity="0.55"/>
+
+          <!-- 窗外左上角：双层柔光柠檬暖阳 -->
+          <circle cx="31" cy="29" r="14" fill="#FEF08A" opacity="0.55"/>
+          <circle cx="31" cy="29" r="9.5" fill="#FDE047"/>
+
+          <!-- 窗外右上角：远景软萌白云 -->
+          <path d="M60,36h22a5.5,5.5 0,0 0,0 -11a7.5,7.5 0,0 0,-14 -2a6,6 0,0 0,-8 13z" fill="#FFFFFF" opacity="0.78"/>
+
+          <!-- 窗外微弧晾衣绳 -->
+          <path d="M12,38 Q54,45 96,35" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
+
+          <!-- 暖金色圆润衣架与两个小木夹 -->
+          <path d="M54,41 L43,49 L65,49 Z" fill="none" stroke="#FEF08A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="44" y="38.5" width="3" height="5" rx="1.2" fill="#FDE047"/>
+          <rect x="61" y="38.5" width="3" height="5" rx="1.2" fill="#FDE047"/>
+
+          <!-- 窗外随风轻扬的圆润纯白小T恤（带柔和立体阴影边） -->
+          <path d="M39,49 L46,49 A8,5.5 0 0,0 62,49 L69,49 L79,59 C80.5,60.5 79.8,63 77.5,64 L71,67 L67,61 L68,82 C68,84.5 66,86 63.5,86 L44.5,86 C42,86 40,84.5 40,82 L41,61 L37,67 L30.5,64 C28.2,63 27.5,60.5 29,59 Z" fill="#E0F2FE" transform="translate(1.5, 2)"/>
+          <path d="M39,49 L46,49 A8,5.5 0 0,0 62,49 L69,49 L79,59 C80.5,60.5 79.8,63 77.5,64 L71,67 L67,61 L68,82 C68,84.5 66,86 63.5,86 L44.5,86 C42,86 40,84.5 40,82 L41,61 L37,67 L30.5,64 C28.2,63 27.5,60.5 29,59 Z" fill="#FFFFFF"/>
+
+          <!-- 前景玻璃层：双道 45° 斜向高光玻璃反射带 -->
+          <path d="M12,72 L72,12 L85,12 L12,85 Z" fill="#FFFFFF" opacity="0.28"/>
+          <path d="M22,96 L96,22 L96,30 L30,96 Z" fill="#FFFFFF" opacity="0.16"/>
+
+          <!-- 玻璃窗顶部横梁细线（位于晾衣绳上方，绝不遮挡衣服主体！） -->
+          <line x1="10" y1="32" x2="98" y2="32" stroke="#FFFFFF" stroke-width="2.2" opacity="0.48"/>
+
+          <!-- 贴在玻璃窗表面上的晶莹立体水珠（带高光白点） -->
+          <circle cx="24" cy="68" r="4.2" fill="#BAE6FD" opacity="0.88" stroke="#FFFFFF" stroke-width="1.3"/>
+          <circle cx="22.6" cy="66.6" r="1.3" fill="#FFFFFF"/>
+          <circle cx="82" cy="74" r="5" fill="#BAE6FD" opacity="0.88" stroke="#FFFFFF" stroke-width="1.4"/>
+          <circle cx="80.3" cy="72.3" r="1.5" fill="#FFFFFF"/>
+          <circle cx="78" cy="50" r="2.8" fill="#FFFFFF" opacity="0.75"/>
+
+          <!-- 立体纯白圆角玻璃窗框 -->
+          <rect x="10" y="10" width="88" height="88" rx="22" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+        </svg>
+      </div>
+      <div class="title">G3-1：全景高光玻璃窗（不挡衣服）</div>
+      <div class="desc">移除了原先切在衣服正中间的十字粗线，保留顶部窗梁、双道斜向玻璃高光与立体水珠，衣服完整清晰</div>
+      <div class="notify-mock">
+        <div class="notify-mini-icon">
+          <svg width="34" height="34" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#E0F2FE"/>
+            <rect x="10" y="10" width="88" height="88" rx="22" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="6"/>
+            <circle cx="31" cy="29" r="10" fill="#FDE047"/>
+            <path d="M39,49 L46,49 A8,5.5 0 0,0 62,49 L69,49 L79,59 L71,67 L67,61 L68,84 L40,84 L41,61 L37,67 L29,59 Z" fill="#FFFFFF"/>
+            <path d="M12,72 L72,12 L85,12 L12,85 Z" fill="#FFFFFF" opacity="0.32"/>
+          </svg>
+        </div>
+        <div class="notify-text"><strong>晾衣守护 · 黄浦区人民广场</strong><br/>☀️ 适宜晾晒 · 当前无雨</div>
+      </div>
+    </div>
+
+    <!-- G3-2：精致四格玻璃窗（半透明柔和细窗格 + 磨砂下半窗） -->
+    <div class="card">
+      <span class="badge">精修 · G3-2</span>
+      <div class="icon-box">
+        <svg width="120" height="120" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+          <rect width="108" height="108" fill="#E0F2FE"/>
+          <rect x="10" y="10" width="88" height="88" rx="22" fill="#7DD3FC"/>
+          <path d="M10,64 Q54,48 98,60 L98,76 A22,22 0 0,1 76,98 L32,98 A22,22 0 0,1 10,76 Z" fill="#38BDF8" opacity="0.5"/>
+          <!-- 暖阳与白云 -->
+          <circle cx="31" cy="30" r="10.5" fill="#FDE047"/>
+          <path d="M62,36h20a5,5 0,0 0,0 -10a7,7 0,0 0,-13 -2a5.5,5.5 0,0 0,-7 12z" fill="#FFFFFF" opacity="0.82"/>
+          <!-- 晾衣绳与圆润白衣 -->
+          <line x1="12" y1="42" x2="96" y2="42" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+          <path d="M39,46 L46,46 A8,5.5 0 0,0 62,46 L69,46 L79,56 C80.5,57.5 79.8,60 77.5,61 L71,64 L67,58 L68,81 C68,83.5 66,85 63.5,85 L44.5,85 C42,85 40,83.5 40,81 L41,58 L37,64 L30.5,61 C28.2,60 27.5,57.5 29,56 Z" fill="#FFFFFF"/>
+          <!-- 下半扇窗户微磨砂玻璃效果 -->
+          <path d="M10,66 L98,66 L98,76 A22,22 0 0,1 76,98 L32,98 A22,22 0 0,1 10,76 Z" fill="#FFFFFF" opacity="0.28"/>
+          <!-- 极细柔光十字窗格（透明度降低到0.38，既有窗户感又不割裂衣服！） -->
+          <path d="M14,74 L74,14 L86,14 L14,86 Z" fill="#FFFFFF" opacity="0.28"/>
+          <line x1="54" y1="10" x2="54" y2="98" stroke="#FFFFFF" stroke-width="2.2" opacity="0.38"/>
+          <line x1="10" y1="66" x2="98" y2="66" stroke="#FFFFFF" stroke-width="2.4" opacity="0.52"/>
+          <!-- 玻璃水珠 -->
+          <circle cx="28" cy="76" r="4" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.3"/>
+          <circle cx="26.8" cy="74.8" r="1.2" fill="#FFFFFF"/>
+          <circle cx="78" cy="36" r="3.2" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.1"/>
+          <!-- 立体白窗框 -->
+          <rect x="10" y="10" width="88" height="88" rx="22" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+        </svg>
+      </div>
+      <div class="title">G3-2：黄金分割窗格 + 底窗磨砂</div>
+      <div class="desc">将横窗棂下移到黄金分割位（y=66），下半扇窗户带微磨砂雾气，窗格柔化不割裂衣服</div>
+      <div class="notify-mock">
+        <div class="notify-mini-icon">
+          <svg width="34" height="34" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#E0F2FE"/>
+            <rect x="10" y="10" width="88" height="88" rx="22" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="6"/>
+            <circle cx="31" cy="30" r="10.5" fill="#FDE047"/>
+            <path d="M39,46 L69,46 L79,56 L71,64 L67,58 L68,83 L40,83 L41,58 L37,64 L29,56 Z" fill="#FFFFFF"/>
+            <line x1="54" y1="10" x2="54" y2="98" stroke="#FFFFFF" stroke-width="3" opacity="0.4"/>
+            <line x1="10" y1="66" x2="98" y2="66" stroke="#FFFFFF" stroke-width="3" opacity="0.55"/>
+          </svg>
+        </div>
+        <div class="notify-text"><strong>晾衣守护 · 黄浦区人民广场</strong><br/>☀️ 适宜晾晒 · 当前无雨</div>
+      </div>
+    </div>
+
+    <!-- G3-3：薄荷冰蓝渐变窗框 + 法式圆拱观景窗 -->
+    <div class="card">
+      <span class="badge">精修 · G3-3</span>
+      <div class="icon-box">
+        <svg width="120" height="120" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+          <!-- 薄荷奶油墙面 -->
+          <rect width="108" height="108" fill="#D1FAE5"/>
+          <!-- 圆拱形观景玻璃窗 -->
+          <path d="M16,46 A38,34 0 0,1 92,46 L92,86 A10,10 0 0,1 82,96 L26,96 A10,10 0 0,1 16,86 Z" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="4.5"/>
+          <!-- 窗外柠檬暖阳 -->
+          <circle cx="38" cy="34" r="10" fill="#FDE047"/>
+          <!-- 晾衣绳与圆润白衣 -->
+          <line x1="18" y1="45" x2="90" y2="45" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
+          <path d="M40,48 L47,48 A7,5 0 0,0 61,48 L68,48 L77,57 L70,63 L66,58 L66,82 L42,82 L42,58 L38,63 L31,57 Z" fill="#FFFFFF"/>
+          <!-- 玻璃反光斜带与水珠 -->
+          <path d="M20,76 L72,22 L82,26 L26,84 Z" fill="#FFFFFF" opacity="0.28"/>
+          <circle cx="30" cy="70" r="3.8" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.2"/>
+          <circle cx="76" cy="64" r="4.2" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="title">G3-3：薄荷奶油墙 + 法式圆拱玻璃窗</div>
+      <div class="desc">外圈是清新的薄荷奶绿墙面，中间是一扇法式圆拱玻璃窗，窗外蓝天暖阳下晾着白衣</div>
+      <div class="notify-mock">
+        <div class="notify-mini-icon">
+          <svg width="34" height="34" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#D1FAE5"/>
+            <path d="M16,46 A38,34 0 0,1 92,46 L92,86 A10,10 0 0,1 82,96 L26,96 A10,10 0 0,1 16,86 Z" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="5.5"/>
+            <circle cx="38" cy="34" r="10" fill="#FDE047"/>
+            <path d="M40,48 L68,48 L77,57 L66,58 L66,82 L42,82 L42,58 L31,57 Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="notify-text"><strong>晾衣守护 · 黄浦区人民广场</strong><br/>☀️ 适宜晾晒 · 当前无雨</div>
+      </div>
+    </div>
+
+    <!-- G3-4：半开推拉玻璃窗（左扇毛玻璃带雨滴，右扇敞开露出阳光白衣） -->
+    <div class="card">
+      <span class="badge">创意精修 · G3-4</span>
+      <div class="icon-box">
+        <svg width="120" height="120" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+          <rect width="108" height="108" fill="#E0F2FE"/>
+          <rect x="10" y="10" width="88" height="88" rx="22" fill="#7DD3FC"/>
+          <!-- 右侧暖阳 -->
+          <circle cx="74" cy="28" r="11" fill="#FDE047"/>
+          <!-- 晾衣绳与圆润白衣 -->
+          <line x1="12" y1="38" x2="96" y2="38" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
+          <path d="M39,45 L46,45 A8,5.5 0 0,0 62,45 L69,45 L79,55 C80.5,56.5 79.8,59 77.5,60 L71,63 L67,57 L68,82 C68,84.5 66,86 63.5,86 L44.5,86 C42,86 40,84.5 40,82 L41,57 L37,63 L30.5,60 C28.2,59 27.5,56.5 29,55 Z" fill="#FFFFFF"/>
+          <!-- 左半扇推拉玻璃窗（半透明毛玻璃覆盖左半边衣服 + 斜向高光 + 水珠 + 白色窗框把手） -->
+          <path d="M32,10 L56,10 L56,98 L32,98 A22,22 0 0,1 10,76 L10,32 A22,22 0 0,1 32,10 Z" fill="#FFFFFF" opacity="0.34"/>
+          <path d="M12,68 L52,16 L56,22 L14,78 Z" fill="#FFFFFF" opacity="0.32"/>
+          <line x1="56" y1="10" x2="56" y2="98" stroke="#FFFFFF" stroke-width="3.2" opacity="0.9"/>
+          <!-- 玻璃窗拉手 -->
+          <rect x="50" y="48" width="3" height="12" rx="1.5" fill="#FFFFFF"/>
+          <!-- 左扇玻璃上的雨滴 -->
+          <circle cx="28" cy="34" r="3.5" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.2"/>
+          <circle cx="24" cy="70" r="4.2" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.2"/>
+          <rect x="10" y="10" width="88" height="88" rx="22" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+        </svg>
+      </div>
+      <div class="title">G3-4：半开推拉玻璃窗（左玻右晴）</div>
+      <div class="desc">左半边是带水珠与反光的推拉玻璃扇（带小窗把手），右半边推开露出晴空与白衣，超级灵动</div>
+      <div class="notify-mock">
+        <div class="notify-mini-icon">
+          <svg width="34" height="34" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#E0F2FE"/>
+            <rect x="10" y="10" width="88" height="88" rx="22" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="6"/>
+            <circle cx="74" cy="28" r="11" fill="#FDE047"/>
+            <path d="M39,45 L69,45 L79,55 L71,63 L67,57 L68,84 L40,84 L41,57 L37,63 L29,55 Z" fill="#FFFFFF"/>
+            <rect x="10" y="10" width="46" height="88" rx="16" fill="#FFFFFF" opacity="0.36"/>
+            <line x1="56" y1="10" x2="56" y2="98" stroke="#FFFFFF" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="notify-text"><strong>晾衣守护 · 黄浦区人民广场</strong><br/>☀️ 适宜晾晒 · 当前无雨</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

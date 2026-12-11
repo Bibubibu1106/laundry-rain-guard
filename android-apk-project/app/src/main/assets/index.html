@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>晾衣防雨卫士 v2.0</title>
+  <style>
+    :root {
+      --bg-grad-1: #dff6ff;
+      --bg-grad-2: #e8f9fd;
+      --bg-grad-3: #f0fdf4;
+      --orb-1: rgba(253, 230, 138, 0.65);
+      --orb-2: rgba(167, 243, 208, 0.55);
+      --orb-3: rgba(186, 230, 253, 0.6);
+      --card-bg: rgba(255, 255, 255, 0.66);
+      --card-inner: rgba(255, 255, 255, 0.62);
+      --card-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 10px 28px rgba(100, 150, 190, 0.09), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      --text-main: #1e293b;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --svg-prob-dry: #0369a1;
+      --svg-prob-wet: #be123c;
+      --svg-grid: rgba(14, 165, 233, 0.10);
+      --accent: #14b8a6;
+      --accent-blue: #0ea5e9;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    /* 1. ☀️ 晴天实景氛围 (清透薄荷晴空 + 奶黄暖阳柔光) */
+    body.scene-sunny {
+      --bg-grad-1: #bae6fd;
+      --bg-grad-2: #e0f2fe;
+      --bg-grad-3: #ecfdf5;
+      --orb-1: rgba(253, 224, 71, 0.65);
+      --orb-2: rgba(167, 243, 208, 0.55);
+      --orb-3: rgba(255, 255, 255, 0.75);
+      --card-bg: rgba(255, 255, 255, 0.66);
+      --card-inner: rgba(255, 255, 255, 0.62);
+      --card-border: rgba(255, 255, 255, 0.90);
+      --glass-shadow: 0 10px 28px rgba(14, 165, 233, 0.09), inset 0 1px 1px #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+    }
+
+    /* 2. ⛅ 多云实景氛围 (柔雾冰蓝与奶白空气感) */
+    body.scene-partly-cloudy {
+      --bg-grad-1: #cfe8fc;
+      --bg-grad-2: #e0f2fe;
+      --bg-grad-3: #f1f5f9;
+      --orb-1: rgba(254, 240, 138, 0.52);
+      --orb-2: rgba(199, 210, 254, 0.48);
+      --orb-3: rgba(255, 255, 255, 0.75);
+      --card-bg: rgba(255, 255, 255, 0.68);
+      --card-inner: rgba(255, 255, 255, 0.62);
+      --card-border: rgba(255, 255, 255, 0.90);
+      --text-main: #1e293b;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+    }
+
+    /* 3. ☁️ 阴天/雾天实景氛围 (清雅云水微蓝，绝不发黑发脏) */
+    body.scene-overcast {
+      --bg-grad-1: #dbeafe;
+      --bg-grad-2: #e2e8f0;
+      --bg-grad-3: #f8fafc;
+      --orb-1: rgba(186, 230, 253, 0.55);
+      --orb-2: rgba(199, 210, 254, 0.45);
+      --orb-3: rgba(255, 255, 255, 0.75);
+      --card-bg: rgba(255, 255, 255, 0.70);
+      --card-inner: rgba(255, 255, 255, 0.62);
+      --card-border: rgba(255, 255, 255, 0.90);
+      --text-main: #1e293b;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+    }
+
+    /* 4. 🌧️ 雨天实景氛围 (清透海盐雨雾冰蓝，干净通透不压抑) */
+    body.scene-rainy {
+      --bg-grad-1: #bae6fd;
+      --bg-grad-2: #dbeafe;
+      --bg-grad-3: #e0f2fe;
+      --orb-1: rgba(125, 211, 252, 0.55);
+      --orb-2: rgba(167, 243, 208, 0.45);
+      --orb-3: rgba(199, 210, 254, 0.5);
+      --card-bg: rgba(255, 255, 255, 0.66);
+      --card-inner: rgba(255, 255, 255, 0.58);
+      --card-border: rgba(255, 255, 255, 0.88);
+      --text-main: #1e293b;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+    }
+
+    /* 5. 🌙 晴夜实景氛围 (柔和星云蓝紫微光) */
+    body.scene-night {
+      --bg-grad-1: #1e293b;
+      --bg-grad-2: #312e81;
+      --bg-grad-3: #1e1b4b;
+      --orb-1: rgba(165, 180, 252, 0.28);
+      --orb-2: rgba(125, 211, 252, 0.24);
+      --orb-3: rgba(196, 181, 253, 0.2);
+      --card-bg: rgba(30, 41, 59, 0.72);
+      --card-inner: rgba(15, 23, 42, 0.56);
+      --card-border: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 8px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --text-main: #f8fafc;
+      --text-sub: #e2e8f0;
+      --text-muted: #94a3b8;
+      --svg-prob-dry: #7dd3fc;
+      --svg-prob-wet: #fda4af;
+      --svg-grid: rgba(255, 255, 255, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { overflow-x: hidden; max-width: 100vw; }
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(165deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 44px;
+      position: relative;
+      transition: background 0.5s ease, color 0.3s ease;
+    }
+
+    /* 动态实景天空背景层（太阳光晕、云层、雨幕、星月，透过磨砂玻璃呈现当前天气） */
+    .weather-sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .sky-orb-1, .sky-orb-2, .sky-orb-3 {
+      position: absolute;
+      border-radius: 50%;
+      transition: all 0.6s ease;
+    }
+    /* 主天体光球（晴天为右上角太阳暖光、阴天为厚云柔光、雨天为雨云冷光） */
+    .sky-orb-1 {
+      width: 240px; height: 240px;
+      top: -50px; right: -30px;
+      background: var(--orb-1);
+      filter: blur(36px);
+    }
+    .sky-orb-2 {
+      width: 300px; height: 180px;
+      top: 120px; left: -60px;
+      background: var(--orb-2);
+      filter: blur(48px);
+    }
+    .sky-orb-3 {
+      width: 280px; height: 220px;
+      bottom: 8%; right: -50px;
+      background: var(--orb-3);
+      filter: blur(52px);
+    }
+
+    /* 动态云朵剪影层（晴天/多云/阴天显示不同浓度的真实云团） */
+    .sky-cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      filter: blur(8px);
+      transition: all 0.6s ease;
+    }
+    .sky-cloud-1 { width: 220px; height: 68px; top: 55px; left: -30px; }
+    .sky-cloud-2 { width: 260px; height: 82px; top: 135px; right: -45px; }
+    .sky-cloud-3 { width: 320px; height: 95px; top: 18px; left: 22%; opacity: 0; }
+    body.scene-overcast .sky-cloud, body.scene-rainy .sky-cloud {
+      background: rgba(203, 213, 225, 0.32);
+      filter: blur(12px);
+    }
+    body.scene-overcast .sky-cloud-3, body.scene-rainy .sky-cloud-3 {
+      opacity: 1;
+    }
+    body.scene-night .sky-cloud {
+      opacity: 0.12;
+    }
+
+    /* 雨天专属动态雨丝层 */
+    .sky-rain-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image: repeating-linear-gradient(
+        105deg,
+        transparent 0px,
+        transparent 18px,
+        rgba(186, 230, 253, 0.22) 18px,
+        rgba(186, 230, 253, 0.22) 19.5px
+      );
+      background-size: 100% 100%;
+    }
+    body.scene-rainy .sky-rain-layer {
+      opacity: 1;
+    }
+
+    .container { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 12px; }
+
+    /* Top Minimalist Pure-Text Location & Refresh Row */
+    .top-bar-compact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      padding: 4px 4px 6px;
+    }
+    .loc-bar {
+      display: flex; align-items: center; gap: 14px; overflow-x: auto;
+      flex: 1;
+      scrollbar-width: none;
+    }
+    .loc-bar::-webkit-scrollbar { display: none; }
+    .loc-chip {
+      flex-shrink: 0;
+      padding: 2px 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+    }
+    .loc-chip.active {
+      color: var(--text-main);
+      font-weight: 800;
+      background: transparent;
+      box-shadow: none;
+      border-bottom: 2px solid #14b8a6;
+    }
+    .text-refresh-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+
+    /* Horizontally Scrollable 24h Curve + Histogram Container */
+    .hourly-scroll-box {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .hourly-scroll-box svg {
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 12px; border-radius: 12px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--card-border);
+      background: var(--card-inner);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-main);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #60a5fa);
+      color: #fff; border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.22);
+    }
+    .btn-warm {
+      background: linear-gradient(135deg, #fbbf24, #fb923c);
+      color: #fff; border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 4px 12px rgba(251, 146, 60, 0.22);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #fb7185, #f43f5e);
+      color: #fff; border: 1px solid rgba(255,255,255,0.45);
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #34d399, #14b8a6);
+      color: #fff; border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.22);
+    }
+
+    /* Urgent Banner (Fresh Airy Pastel Frosted Glass + Night Sky Adaptation) */
+    .urgent-banner {
+      border-radius: 22px; padding: 16px; margin-bottom: 12px;
+      color: #881337;
+      background: linear-gradient(135deg, rgba(255, 228, 230, 0.78), rgba(254, 215, 170, 0.72));
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 10px 28px rgba(244, 63, 94, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+      transition: background 0.4s ease, border-color 0.4s ease, color 0.3s ease;
+    }
+    .urgent-banner.safe {
+      color: #065f46;
+      background: linear-gradient(135deg, rgba(209, 250, 229, 0.78), rgba(224, 242, 254, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 28px rgba(20, 184, 166, 0.11), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+    body.scene-night .urgent-banner {
+      color: #ffe4e6;
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.42), rgba(30, 41, 59, 0.78));
+      border: 1px solid rgba(251, 113, 133, 0.36);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    body.scene-night .urgent-banner.safe {
+      color: #d1fae5;
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.36), rgba(30, 41, 59, 0.78));
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .urgent-banner h2 { font-size: 1.06rem; font-weight: 800; margin-bottom: 5px; }
+    body.scene-night .urgent-banner.safe h2 { color: #6ee7b7; }
+    body.scene-night .urgent-banner:not(.safe) h2 { color: #fda4af; }
+    .urgent-banner p { font-size: 0.84rem; opacity: 0.92; margin-bottom: 10px; }
+    body.scene-night .urgent-banner p { color: #e2e8f0; opacity: 0.95; }
+
+    .collect-btn {
+      background: rgba(255, 255, 255, 0.74);
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+    }
+    body.scene-night .collect-btn {
+      background: rgba(15, 23, 42, 0.56);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+    body.scene-night .urgent-banner:not(.safe) .collect-btn {
+      color: #fecdd3;
+      border-color: rgba(251, 113, 133, 0.42);
+    }
+
+    /* Card (Frosted Glass) */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--card-border);
+      border-radius: 22px; padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--glass-shadow);
+      overflow: hidden; width: 100%;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .card-title { font-size: 0.96rem; font-weight: 800; }
+    .card-subtitle { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Guard Box */
+    .guard-box {
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    body.scene-night .guard-box {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background-color: #cbd5e1;
+      transition: 0.25s; border-radius: 28px; cursor: pointer;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px;
+      left: 4px; bottom: 4px; background-color: white; transition: 0.25s; border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    }
+    input:checked + .slider { background: linear-gradient(135deg, #34d399, #14b8a6); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .metric-item {
+      background: var(--card-inner); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 9px 4px; text-align: center;
+    }
+    .metric-label { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+    .metric-val { font-size: 1.2rem; font-weight: 800; margin-top: 3px; line-height: 1.2; white-space: nowrap; }
+    .metric-unit { font-size: 0.7rem; font-weight: 600; margin-left: 2px; opacity: 0.78; }
+    .metric-temp { color: #0f766e; }
+    .metric-hum { color: #0284c7; }
+    .metric-prob { color: #0d9488; }
+    .metric-wind { color: #475569; }
+    body.scene-night .metric-temp { color: #5eead4; }
+    body.scene-night .metric-hum { color: #7dd3fc; }
+    body.scene-night .metric-prob { color: #34d399; }
+    body.scene-night .metric-wind { color: #e2e8f0; }
+
+    /* Hourly Weather Timeline Strip */
+    .hourly-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+    .hour-cell {
+      flex: 0 0 68px; border-radius: 12px; padding: 9px 6px; text-align: center;
+      font-size: 0.74rem; border: 1px solid var(--card-border);
+      background: var(--card-inner);
+    }
+    .hour-cell.rain-alert {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+    .hour-cell.dry-safe {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    /* 7-Day Calendar */
+    .plan-box {
+      background: var(--card-inner); border: 1px solid var(--card-border);
+      border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.8rem;
+    }
+    .days-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .day-card {
+      background: var(--card-inner); border: 1px solid var(--card-border);
+      border-radius: 11px; padding: 10px 12px;
+    }
+    .day-card.rain-day { border-left: 4px solid #fb7185; }
+    .day-card.sunny-day { border-left: 4px solid #34d399; }
+    .day-card.caution-day { border-left: 4px solid #fbbf24; }
+    .decision-tag {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800;
+    }
+    .tag-no { background: rgba(254, 205, 211, 0.65); color: #be123c; }
+    .tag-careful { background: rgba(254, 243, 199, 0.75); color: #b45309; }
+    .tag-yes { background: rgba(209, 250, 229, 0.75); color: #0f766e; }
+    body.scene-night .tag-no { background: rgba(244, 63, 94, 0.24); color: #fda4af; }
+    body.scene-night .tag-careful { background: rgba(245, 158, 11, 0.24); color: #fcd34d; }
+    body.scene-night .tag-yes { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; }
+
+    /* Soft Pastel Indicator Dots (Replacing harsh OS emojis 🟢🟠🔵🔴) */
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .dot-mint { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.55); }
+    .dot-peach { background: #fb923c; box-shadow: 0 0 6px rgba(251, 146, 60, 0.45); }
+    .dot-sky { background: #7dd3fc; box-shadow: 0 0 6px rgba(125, 211, 252, 0.5); }
+    .dot-rose { background: #fda4af; box-shadow: 0 0 6px rgba(253, 164, 175, 0.55); }
+    .dot-amber { background: #fcd34d; }
+    .dot-muted { background: #cbd5e1; }
+
+    /* Settings & CRUD Lists */
+    .setting-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid var(--card-border); font-size: 0.82rem; gap: 8px;
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .form-input {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--card-inner);
+      color: var(--text-main); font-size: 0.8rem;
+    }
+    .crud-item {
+      background: var(--card-inner); border: 1px solid var(--card-border);
+      border-radius: 10px; padding: 9px 10px; margin-bottom: 7px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Bottom Compact Frosted Navigation Pill */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
+      background: var(--card-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 4px;
+      display: inline-flex;
+      gap: 4px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      z-index: 900;
+    }
+    .nav-tab {
+      text-align: center;
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.22s ease;
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(45, 212, 191, 0.30);
+    }
+
+    /* Toast (Frosted Glass) */
+    .toast-modal {
+      position: fixed; bottom: 74px; left: 12px; right: 12px; max-width: 520px; margin: 0 auto;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 18px; padding: 13px 15px; z-index: 999; display: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="scene-sunny" style="padding-bottom: 84px;">
+  <!-- 随当下实时天气自动变化的底层天空与流光氛围层 -->
+  <div class="weather-sky-backdrop" id="weatherSkyBackdrop">
+    <div class="sky-orb-1"></div>
+    <div class="sky-orb-2"></div>
+    <div class="sky-orb-3"></div>
+    <div class="sky-cloud sky-cloud-1"></div>
+    <div class="sky-cloud sky-cloud-2"></div>
+    <div class="sky-cloud sky-cloud-3"></div>
+    <div class="sky-rain-layer"></div>
+  </div>
+  <div class="container">
+    <!-- ==================== PAGE 1: CLEAN HOME VIEW (默认极简主页) ==================== -->
+    <div id="pageHome">
+      <!-- 第一个大框：地址 + 刷新 + 四项核心天气指标 -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;padding:0 2px;">
+          <div class="loc-bar" id="locBar"></div>
+          <button class="text-refresh-btn" onclick="refreshWeather(true)">刷新</button>
+        </div>
+
+        <div class="metrics-grid" style="margin-bottom:0;">
+          <div class="metric-item">
+            <div class="metric-label">当前气温</div>
+            <div class="metric-val metric-temp"><span id="valTemp">12</span><span class="metric-unit">°C</span></div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">空气湿度</div>
+            <div class="metric-val metric-hum"><span id="valHumidity">25</span><span class="metric-unit">%</span></div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">降雨概率</div>
+            <div class="metric-val metric-prob"><span id="valProb2h">0</span><span class="metric-unit">%</span></div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">当前风速</div>
+            <div class="metric-val metric-wind"><span id="valWind">13</span><span class="metric-unit">km/h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二个板块：晾衣/收衣结论 + 正在守护露天晾衣开关 -->
+      <section class="urgent-banner" id="urgentBanner">
+        <h2 id="urgentTitle">☀️ 放心晾晒 · 未来 2 小时无雨</h2>
+        <p id="urgentDesc" style="margin-bottom:10px;">正在获取实时降雨与湿度数据...</p>
+        <div id="collectBtnWrap" style="margin-bottom:12px;display:none;">
+          <button class="btn collect-btn" onclick="markClothesCollected()">
+            ✓ 我已收好衣服
+          </button>
+        </div>
+
+        <div class="guard-box" style="margin-bottom:0;">
+          <div>
+            <div style="font-weight:800;font-size:0.9rem;color:var(--text-main);" id="guardStatusTitle"><span class="dot dot-muted"></span>当前未晾晒衣物（开启后每 10 分钟防雨巡检）</div>
+            <div style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;" id="cacheTimeLabel">
+              提前 <span id="lblLeadHours">2</span> 小时 · 概率 ≥ <span id="lblProbThresh">50</span>% 报警
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="guardToggle" onchange="onSettingsChanged()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 24-Hour Scrollable SVG Chart: Temperature Curve + Rain Probability Histogram -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:6px;">
+          <div>
+            <div class="card-title">🕒 未来 24 小时逐时天气</div>
+            <div class="card-subtitle"><span class="dot dot-peach"></span>曲线：气温变化(°C) &nbsp;·&nbsp; <span class="dot dot-sky"></span><span class="dot dot-rose"></span>直方柱：降雨概率(%)</div>
+          </div>
+        </div>
+        <div class="hourly-scroll-box" id="hourlyColorStrip"></div>
+      </div>
+
+      <!-- Next 7 Days Decision Calendar -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <div class="card-title">🗓️ 未来 7 天洗晒决策日历</div>
+          </div>
+        </div>
+
+        <div class="days-grid" id="daysGrid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 2: SETTINGS & MANAGEMENT VIEW (独立设置页) ==================== -->
+    <div id="pageSettings" style="display:none;">
+      <!-- 1. 提醒规则与安卓后台保活设置 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">⚙️ 提醒规则与安卓后台保活设置</div>
+            <div class="card-subtitle">专注纯净系统通知栏强提醒</div>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <span><strong>快下雨提前报警时间</strong></span>
+          <select class="form-input" style="width:auto;" id="leadHoursSelect" onchange="onSettingsChanged()">
+            <option value="1">提前 1 小时</option>
+            <option value="2" selected>提前 2 小时 (默认)</option>
+            <option value="3">提前 3 小时</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <span><strong>判定“可能下雨”的降水概率阈值</strong></span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="range" id="probThresholdSlider" min="20" max="80" step="5" value="50" oninput="onSettingsChanged()" />
+            <strong id="probThresholdDisplay" style="color:var(--accent);">50%</strong>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>🌙 傍晚防返潮 / 防夜雨收衣提醒 (18:30)</strong>
+            <div style="font-size:0.72rem;color:var(--text-muted);">晚上衣服还在外面时提醒收回防潮防夜雨</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="eveningRemindToggle" checked onchange="onSettingsChanged()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>🔕 夜间免打扰模式 (23:00 – 次日 07:00)</strong>
+            <div style="font-size:0.72rem;color:var(--text-muted);">开启后夜间仅发静默状态栏文字，不震动</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="nightDndToggle" checked onchange="onSettingsChanged()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>📌 安卓常驻通知栏守护条（防被系统杀后台）</strong>
+            <div style="font-size:0.72rem;color:var(--text-muted);">晾衣期间在下拉通知栏常驻显示当前状态</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="ongoingBarToggle" checked onchange="onSettingsChanged()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-warm" style="flex:1;" onclick="openAndroidKeepAlive()">
+            ⚙️ 一键打开安卓后台保活 / 电池无限制设置
+          </button>
+        </div>
+        <div style="margin-top:8px;font-size:0.74rem;color:var(--text-muted);">
+          💡 <strong>桌面小组件添加提示</strong>：在手机桌面空白处长按 → 点击「小组件 / 微件」→ 找到 <strong>「晾衣防雨·逐小时天气」</strong> 拖到桌面即可实时查看每小时天气变化！
+        </div>
+      </div>
+
+      <!-- 2. 常用地点收藏夹管理（增 / 删 / 查 / 改） -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📍 常用地点收藏夹管理（增 / 删 / 查 / 改）</div>
+            <div class="card-subtitle">支持搜索全国街道/地标/小区/城市，或一键 GPS 定位添加</div>
+          </div>
+          <button class="btn btn-warm" onclick="locateByGPS()">🎯 GPS定位当前位置</button>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input type="text" class="form-input" id="searchPlaceInput" placeholder="输入街道 / 地标 / 城市" />
+          <button class="btn btn-primary" style="flex-shrink:0;padding:8px 14px;" onclick="searchAndAddLocation()">🔍 搜索</button>
+        </div>
+
+        <!-- Search Candidate Results Box -->
+        <div id="locSearchResults" style="margin-bottom:8px;"></div>
+
+        <!-- Spacious 2-Row Manual / Edit Form -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+          <input type="text" class="form-input" id="locNameInput" style="grid-column:1 / -1;" placeholder="地点名称" />
+          <input type="number" step="0.0001" class="form-input" id="locLatInput" placeholder="纬度" />
+          <input type="number" step="0.0001" class="form-input" id="locLonInput" placeholder="经度" />
+        </div>
+        <button class="btn btn-success" style="width:100%;margin-bottom:10px;padding:9px;" id="btnSaveLoc" onclick="saveOrUpdateLocation()">➕ 保存到常用地点</button>
+        <input type="hidden" id="editingLocId" value="" />
+
+        <div id="locationsCrudList"></div>
+      </div>
+
+      <!-- 3. 彩云/和风多 Key 轮询池管理（增 / 删 / 查 / 改） -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🔑 彩云/和风多 Key 轮询池管理（增 / 删 / 查 / 改）</div>
+            <div class="card-subtitle">给多少个 Key 就依次把所有 Key 额度全部用完，最后自动回退 Open-Meteo 保底</div>
+          </div>
+          <button class="btn" onclick="resetAllKeysQuota()">🔄 重置今日额度状态</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+          <select class="form-input" id="keyProviderInput">
+            <option value="caiyun">彩云天气 Token</option>
+            <option value="qweather">和风天气 Key</option>
+          </select>
+          <input type="text" class="form-input" id="keyNoteInput" placeholder="备注名称" />
+        </div>
+        <div style="margin-bottom:6px;">
+          <input type="text" class="form-input" id="keyHostInput" value="mk487vpakf.re.qweatherapi.com" placeholder="和风专属 API Host (彩云天气无需填写)" />
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <input type="text" class="form-input" id="keyValueInput" placeholder="粘贴 Token 或 Key (支持换行批量粘贴)" />
+          <button class="btn btn-success" style="flex-shrink:0;padding:8px 14px;" id="btnSaveKey" onclick="saveOrUpdateApiKey()">➕ 添加</button>
+        </div>
+        <input type="hidden" id="editingKeyId" value="" />
+
+        <div id="apiKeysCrudList"></div>
+      </div>
+
+      <!-- 4. 外观背景与通知测试 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎨 外观背景与通知测试</div>
+            <div class="card-subtitle">默认随当下实时天气自动切换晴/阴/雨/夜背景</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" style="flex:1;" id="themeBtn" onclick="cycleThemeMode()">🌤️ 实况背景</button>
+          <button class="btn" style="flex:1;" onclick="sendTestSystemNotification()">📲 测试收衣状态栏通知</button>
+        </div>
+      </div>
+
+      <!-- 底部轻量居中 GitHub 仓库与在线网页版胶囊 -->
+      <footer style="text-align:center;padding:4px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button type="button" onclick="openExternalLink('https://github.com/Bibubibu1106/laundry-rain-guard')" style="border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-sub);padding:7px 16px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">
+          <span>GitHub 仓库：github.com/Bibubibu1106/laundry-rain-guard ↗</span>
+        </button>
+        <button type="button" onclick="openExternalLink('https://bibubibu1106.github.io/laundry-rain-guard/')" style="border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-sub);padding:7px 16px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">
+          <span>在线网页版：bibubibu1106.github.io/laundry-rain-guard ↗</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Bottom Two-Tab Navigation Bar -->
+  <nav class="bottom-nav">
+    <div class="nav-tab active" id="navTabHome" onclick="switchPage('home')">主页</div>
+    <div class="nav-tab" id="navTabSettings" onclick="switchPage('settings')">设置</div>
+  </nav>
+
+  <!-- Toast Modal -->
+  <div class="toast-modal" id="toastModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:800;font-size:0.9rem;margin-bottom:3px;" id="toastTitle">提示</div>
+        <div style="font-size:0.78rem;color:#cbd5e1;white-space:pre-line;word-break:break-word;" id="toastBody"></div>
+      </div>
+      <button style="flex:0 0 54px;width:54px;height:30px;border-radius:999px;font-size:0.76rem;font-weight:700;white-space:nowrap;background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.35);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onclick="document.getElementById('toastModal').style.display='none'">关闭</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      LOCATIONS: 'laundry_guard_locations_v3',
+      ACTIVE_LOC: 'laundry_guard_active_loc_v3',
+      API_KEYS: 'laundry_guard_apikeys_v3',
+      SETTINGS: 'laundry_guard_settings_v3',
+      WEATHER_CACHE: 'laundry_guard_weather_cache_v3'
+    };
+
+    const DEFAULT_LOCATIONS = [
+      { id: 'loc_default_shanghai', name: '上海市黄浦区人民广场', lat: 31.2304, lon: 121.4737, isDefault: true }
+    ];
+
+    const DEFAULT_API_KEYS = [
+      {
+        id: 'key_default_caiyun_1',
+        provider: 'caiyun',
+        note: '我的彩云主Key',
+        apiHost: '',
+        key: 'Z3Q4JdHvdlphC5BV',
+        status: 'ready',
+        usedToday: 0,
+        quotaDate: new Date().toISOString().slice(0, 10)
+      },
+      {
+        id: 'key_default_qweather_1',
+        provider: 'qweather',
+        note: '我的和风主Key',
+        apiHost: 'mk487vpakf.re.qweatherapi.com',
+        key: 'cf7b27f979ec43d08e7d98792f2115c4',
+        status: 'ready',
+        usedToday: 0,
+        quotaDate: new Date().toISOString().slice(0, 10)
+      }
+    ];
+
+    function getTodayShortDateStr(offsetDays = 0) {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + offsetDays);
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${m}/${d}`;
+    }
+
+    function buildDynamicFallbackDaily7() {
+      const wkNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const arr = [];
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date();
+        dt.setDate(dt.getDate() + i);
+        const wk = wkNames[dt.getDay()];
+        const shortDate = getTodayShortDateStr(i);
+        const dayLabel = i === 0 ? `今天 (${wk})` : (i === 1 ? `明天 (${wk})` : wk);
+        arr.push({
+          day: dayLabel,
+          date: shortDate,
+          icon: '🌤️',
+          desc: '多云间晴',
+          temp: '9°~16°C',
+          prob: 10,
+          rain: 0.0,
+          status: 'yes',
+          label: '✅ 适宜露天晾晒',
+          tip: '正在同步最新实时气象预报...'
+        });
+      }
+      return arr;
+    }
+
+    function buildDynamicFallbackHourly24() {
+      const times = [];
+      const probs = [];
+      const rains = [];
+      const temps = [];
+      const startH = new Date().getHours();
+      for (let i = 0; i < 24; i++) {
+        const h = (startH + i) % 24;
+        times.push(String(h).padStart(2, '0') + ':00');
+        probs.push(10);
+        rains.push(0.0);
+        temps.push(15);
+      }
+      return { time: times, temp: temps, prob: probs, rain: rains };
+    }
+
+    const FALLBACK_WEATHER = {
+      updatedAt: '正在同步实时气象...',
+      sourceName: '彩云天气 (我的彩云主Key)',
+      keypoint: '',
+      current: { temp: 15.0, humidity: 58, wind: 6.0, code: 1 },
+      hourly24: buildDynamicFallbackHourly24(),
+      daily7: buildDynamicFallbackDaily7()
+    };
+
+    let locations = [];
+    let activeLocId = 'loc_default_shanghai';
+    let apiKeys = [];
+    let settings = {
+      guard: false,
+      leadHours: 2,
+      probThreshold: 50,
+      eveningRemind: true,
+      daily7pm: true,
+      nightDnd: true,
+      ongoingBar: true,
+      themeMode: 'auto' // 'auto' | 'dark' | 'light'
+    };
+    let weatherData = JSON.parse(JSON.stringify(FALLBACK_WEATHER));
+
+    let currentPage = 'home';
+
+    function switchPage(page) {
+      currentPage = page;
+      const homeEl = document.getElementById('pageHome');
+      const setEl = document.getElementById('pageSettings');
+      const tabHome = document.getElementById('navTabHome');
+      const tabSet = document.getElementById('navTabSettings');
+      const topBtn = document.getElementById('topPageToggleBtn');
+
+      if (page === 'settings') {
+        homeEl.style.display = 'none';
+        setEl.style.display = 'block';
+        tabHome.classList.remove('active');
+        tabSet.classList.add('active');
+        if (topBtn) topBtn.textContent = '← 返回主页';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        homeEl.style.display = 'block';
+        setEl.style.display = 'none';
+        tabHome.classList.add('active');
+        tabSet.classList.remove('active');
+        if (topBtn) topBtn.textContent = '⚙️ 设置';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function initApp() {
+      loadAllFromStorage();
+      applyTheme();
+      renderLocationBar();
+      renderLocationsCrud();
+      renderApiKeysCrud();
+      renderWeatherUI();
+      refreshWeather(false);
+
+      // 每 10 分钟定时巡检一次 + 检查 18:30 防返潮与 19:00 每日7天规划推送
+      setInterval(() => {
+        runScheduledChecks();
+      }, 60 * 1000);
+      window.addEventListener('resize', drawChart);
+    }
+
+    window.runBackgroundPollFromNative = function() {
+      refreshWeather(false);
+    };
+
+    function loadAllFromStorage() {
+      try {
+        [
+          'jingan_laundry_locations_v2',
+          'jingan_laundry_active_loc_v2',
+          'jingan_laundry_settings_v2',
+          'jingan_laundry_weather_cache_v2'
+        ].forEach(k => localStorage.removeItem(k));
+
+        const rawLocs = localStorage.getItem(STORAGE_KEYS.LOCATIONS);
+        const parsedLocs = rawLocs ? JSON.parse(rawLocs) : JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
+        // Auto-deduplicate locations by name or identical coordinates
+        locations = [];
+        parsedLocs.forEach(item => {
+          if (item.id === 'loc_default_jingan' || (Math.abs(item.lat - 31.2335) < 0.0005 && Math.abs(item.lon - 121.4542) < 0.0005)) return;
+          const exists = locations.some(
+            l => l.name === item.name || (Math.abs(l.lat - item.lat) < 0.0005 && Math.abs(l.lon - item.lon) < 0.0005)
+          );
+          if (!exists) locations.push(item);
+        });
+        if (!locations.length) locations = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
+
+        const savedActive = localStorage.getItem(STORAGE_KEYS.ACTIVE_LOC);
+        if (savedActive && locations.some(l => l.id === savedActive)) {
+          activeLocId = savedActive;
+        } else {
+          activeLocId = locations[0].id;
+        }
+
+        const rawKeys = localStorage.getItem(STORAGE_KEYS.API_KEYS);
+        apiKeys = rawKeys ? JSON.parse(rawKeys) : JSON.parse(JSON.stringify(DEFAULT_API_KEYS));
+        if (!apiKeys.some(k => k.key === 'Z3Q4JdHvdlphC5BV')) {
+          apiKeys.unshift(JSON.parse(JSON.stringify(DEFAULT_API_KEYS[0])));
+        }
+        if (!apiKeys.some(k => k.key === 'cf7b27f979ec43d08e7d98792f2115c4')) {
+          apiKeys.push(JSON.parse(JSON.stringify(DEFAULT_API_KEYS[1])));
+        }
+        const todayStr = new Date().toISOString().slice(0, 10);
+        apiKeys.forEach(k => {
+          if (k.provider === 'qweather' && !k.apiHost) {
+            k.apiHost = 'mk487vpakf.re.qweatherapi.com';
+          }
+          if (k.quotaDate !== todayStr || k.key === 'Z3Q4JdHvdlphC5BV' || k.key === 'cf7b27f979ec43d08e7d98792f2115c4') {
+            k.quotaDate = todayStr;
+            k.status = 'ready';
+          }
+        });
+        saveApiKeysToStorage();
+
+        const rawSet = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (rawSet) settings = Object.assign(settings, JSON.parse(rawSet));
+
+        syncGuardSwitchUI();
+        document.getElementById('leadHoursSelect').value = String(settings.leadHours || 2);
+        document.getElementById('probThresholdSlider').value = String(settings.probThreshold || 50);
+        document.getElementById('probThresholdDisplay').textContent = (settings.probThreshold || 50) + '%';
+        document.getElementById('lblProbThresh').textContent = (settings.probThreshold || 50);
+        document.getElementById('eveningRemindToggle').checked = settings.eveningRemind;
+        document.getElementById('nightDndToggle').checked = settings.nightDnd;
+        document.getElementById('ongoingBarToggle').checked = settings.ongoingBar;
+
+        const rawCache = localStorage.getItem(STORAGE_KEYS.WEATHER_CACHE);
+        if (rawCache) {
+          const cacheMap = JSON.parse(rawCache);
+          if (cacheMap[activeLocId]) {
+            const cached = cacheMap[activeLocId];
+            // Only reuse cached daily7 if it has all 7 days and its first day matches today's actual MM/DD
+            const todayShort = getTodayShortDateStr(0);
+            if (cached.daily7 && cached.daily7.length >= 7 && cached.daily7[0].date === todayShort) {
+              weatherData = cached;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveLocationsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LOCATIONS, JSON.stringify(locations));
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_LOC, activeLocId);
+      } catch (e) {}
+    }
+
+    function saveApiKeysToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.API_KEYS, JSON.stringify(apiKeys));
+      } catch (e) {}
+    }
+
+    function saveWeatherCacheForActiveLoc() {
+      try {
+        const rawCache = localStorage.getItem(STORAGE_KEYS.WEATHER_CACHE);
+        const cacheMap = rawCache ? JSON.parse(rawCache) : {};
+        cacheMap[activeLocId] = weatherData;
+        localStorage.setItem(STORAGE_KEYS.WEATHER_CACHE, JSON.stringify(cacheMap));
+      } catch (e) {}
+    }
+
+    function getActiveLocation() {
+      return locations.find(l => l.id === activeLocId) || locations[0];
+    }
+
+    // Weather-Driven Dynamic Sky Backdrop + Manual Preview Switcher
+    function detectLiveWeatherScene() {
+      const sky = String(weatherData.current.skycon || '').toUpperCase();
+      const txt = String(weatherData.current.text || '');
+      const code = Number(weatherData.current.code || 0);
+      const hour = new Date().getHours();
+      const isNight = hour < 6 || hour >= 19;
+
+      // 1. Rain check
+      if (sky.includes('RAIN') || txt.includes('雨') || code >= 51 || (weatherData.hourly24.prob && weatherData.hourly24.prob[0] >= 60)) {
+        return { scene: 'scene-rainy', label: '🌧️ 实况:雨天背景' };
+      }
+      // 2. Overcast / Fog / Haze check
+      if (sky === 'CLOUDY' || sky.includes('HAZE') || txt.includes('阴') || txt.includes('雾') || txt.includes('霾') || code === 3 || code === 45) {
+        return { scene: 'scene-overcast', label: '☁️ 实况:阴天背景' };
+      }
+      // 3. Partly cloudy check
+      if (sky.includes('PARTLY_CLOUDY') || txt.includes('多云') || code === 1 || code === 2) {
+        return isNight
+          ? { scene: 'scene-night', label: '🌙 实况:夜空背景' }
+          : { scene: 'scene-partly-cloudy', label: '⛅ 实况:多云背景' };
+      }
+      // 4. Clear Day / Night
+      return isNight
+        ? { scene: 'scene-night', label: '🌙 实况:晴夜背景' }
+        : { scene: 'scene-sunny', label: '☀️ 实况:晴天背景' };
+    }
+
+    function cycleThemeMode() {
+      const order = ['auto', 'sunny', 'partly-cloudy', 'overcast', 'rainy', 'night'];
+      const nextIdx = (order.indexOf(settings.themeMode) + 1) % order.length;
+      settings.themeMode = order[nextIdx];
+      applyTheme();
+      onSettingsChanged();
+    }
+
+    function applyTheme() {
+      const btn = document.getElementById('themeBtn');
+      document.body.classList.remove(
+        'scene-sunny',
+        'scene-partly-cloudy',
+        'scene-overcast',
+        'scene-rainy',
+        'scene-night'
+      );
+
+      if (settings.themeMode === 'sunny') {
+        document.body.classList.add('scene-sunny');
+        btn.textContent = '☀️ 晴天背景';
+      } else if (settings.themeMode === 'partly-cloudy') {
+        document.body.classList.add('scene-partly-cloudy');
+        btn.textContent = '⛅ 多云背景';
+      } else if (settings.themeMode === 'overcast') {
+        document.body.classList.add('scene-overcast');
+        btn.textContent = '☁️ 阴天背景';
+      } else if (settings.themeMode === 'rainy') {
+        document.body.classList.add('scene-rainy');
+        btn.textContent = '🌧️ 雨天背景';
+      } else if (settings.themeMode === 'night') {
+        document.body.classList.add('scene-night');
+        btn.textContent = '🌙 晴夜背景';
+      } else {
+        const live = detectLiveWeatherScene();
+        document.body.classList.add(live.scene);
+        btn.textContent = live.label;
+      }
+      drawChart();
+    }
+
+    // Location Favorites Bar (Pure Text) & CRUD
+    function renderLocationBar() {
+      const bar = document.getElementById('locBar');
+      bar.innerHTML = '';
+      locations.forEach(loc => {
+        const chip = document.createElement('div');
+        chip.className = 'loc-chip' + (loc.id === activeLocId ? ' active' : '');
+        chip.textContent = loc.name;
+        chip.onclick = () => {
+          activeLocId = loc.id;
+          saveLocationsToStorage();
+          renderLocationBar();
+          renderLocationsCrud();
+          refreshWeather(true);
+        };
+        bar.appendChild(chip);
+      });
+    }
+
+    function renderLocationsCrud() {
+      const container = document.getElementById('locationsCrudList');
+      container.innerHTML = '';
+      locations.forEach(loc => {
+        const row = document.createElement('div');
+        row.className = 'crud-item';
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:800;font-size:0.84rem;">
+              ${loc.isDefault ? '🏠 [默认] ' : '📍 '}${loc.name}
+              ${loc.id === activeLocId ? '<span style="color:#10b981;font-size:0.74rem;">(当前监测)</span>' : ''}
+            </div>
+            <div style="font-size:0.72rem;color:var(--text-muted);">坐标：${Number(loc.lat).toFixed(4)}°N, ${Number(loc.lon).toFixed(4)}°E</div>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button class="btn" onclick="editLocation('${loc.id}')">✏️ 改</button>
+            <button class="btn" onclick="setDefaultLocation('${loc.id}')">⭐ 设默认</button>
+            <button class="btn btn-danger" onclick="deleteLocation('${loc.id}')">🗑️ 删</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    const BUILTIN_LANDMARKS = [
+      { keys: ['人民广场', '黄浦'], name: '上海市黄浦区人民广场', detail: '黄浦区人民大道', lat: 31.2304, lon: 121.4737 },
+      { keys: ['外滩', '南京东路'], name: '上海市黄浦区外滩', detail: '黄浦区中山东一路', lat: 31.2400, lon: 121.4905 },
+      { keys: ['陆家嘴', '东方明珠'], name: '上海市浦东新区陆家嘴', detail: '浦东新区世纪大道', lat: 31.2397, lon: 121.4998 },
+      { keys: ['徐家汇', '徐汇'], name: '上海市徐汇区徐家汇', detail: '徐汇区肇嘉浜路', lat: 31.1947, lon: 121.4380 },
+      { keys: ['静安寺', '静安'], name: '上海市静安区静安寺', detail: '静安区南京西路1686号', lat: 31.2252, lon: 121.4408 },
+      { keys: ['南京西路'], name: '上海市静安区南京西路', detail: '静安区南京西路商圈', lat: 31.2304, lon: 121.4581 },
+      { keys: ['五角场', '杨浦'], name: '上海市杨浦区五角场', detail: '杨浦区淞沪路', lat: 31.3005, lon: 121.5143 },
+      { keys: ['中山公园', '长宁'], name: '上海市长宁区中山公园', detail: '长宁区长宁路', lat: 31.2185, lon: 121.4162 },
+      { keys: ['虹桥', '闵行'], name: '上海市闵行区虹桥商务区', detail: '闵行区申长路', lat: 31.1979, lon: 121.3210 },
+      { keys: ['张江', '浦东'], name: '上海市浦东新区张江高科', detail: '浦东新区祖冲之路', lat: 31.2033, lon: 121.6030 },
+      { keys: ['漕河泾'], name: '上海市徐汇区漕河泾开发区', detail: '徐汇区宜山路', lat: 31.1685, lon: 121.3995 },
+      { keys: ['大宁'], name: '上海市静安区大宁国际', detail: '静安区共和新路', lat: 31.2775, lon: 121.4510 },
+      { keys: ['前滩'], name: '上海市浦东新区前滩太古里', detail: '浦东新区东育路', lat: 31.1536, lon: 121.4810 },
+      { keys: ['世纪大道'], name: '上海市浦东新区世纪大道', detail: '浦东新区世纪大道地铁站', lat: 31.2285, lon: 121.5262 },
+      { keys: ['莘庄'], name: '上海市闵行区莘庄', detail: '闵行区沪闵路', lat: 31.1066, lon: 121.3852 }
+    ];
+
+    function quickAddPreset(name, lat, lon) {
+      document.getElementById('locNameInput').value = name;
+      document.getElementById('locLatInput').value = Number(lat).toFixed(4);
+      document.getElementById('locLonInput').value = Number(lon).toFixed(4);
+      saveOrUpdateLocation();
+      showToast('✅ 已添加常用地点', `已添加并切换到：${name}`);
+    }
+
+    function formatQWeatherLocName(loc) {
+      const adm1 = String(loc.adm1 || '');
+      const adm2 = String(loc.adm2 || '');
+      const name = String(loc.name || '');
+      let prefix = adm1;
+      if (adm2 && !adm1.startsWith(adm2) && adm2 !== name) {
+        prefix += adm2;
+      }
+      if (!prefix.endsWith(name)) {
+        prefix += name;
+      }
+      return prefix || name;
+    }
+
+    async function searchAndAddLocation() {
+      const q = document.getElementById('searchPlaceInput').value.trim();
+      const resBox = document.getElementById('locSearchResults');
+      if (!q) {
+        showToast('提示', '请输入要搜索的街道、地标或城市名称');
+        return;
+      }
+      resBox.innerHTML = `<div style="font-size:0.78rem;color:var(--text-muted);padding:6px;">🔍 正在检索「${q}」...</div>`;
+
+      const candidates = [];
+
+      // 1. Built-in high-precision Shanghai & landmark dictionary (0ms instant)
+      BUILTIN_LANDMARKS.forEach(item => {
+        if (item.keys.some(k => q.includes(k) || k.includes(q)) || item.name.includes(q)) {
+          candidates.push({ name: item.name, detail: item.detail, lat: item.lat, lon: item.lon });
+        }
+      });
+
+      // 2. Android Native Domestic Geocoder (Xiaomi/Baidu/AMap system service, ~30ms, never blocks)
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.geocodeSearch === 'function') {
+          const rawGeo = window.AndroidBridge.geocodeSearch(q);
+          const geoArr = JSON.parse(rawGeo || '[]');
+          if (Array.isArray(geoArr)) {
+            geoArr.forEach(g => {
+              if (g.lat && g.lon && !candidates.some(c => c.name === g.name)) {
+                candidates.push({
+                  name: g.name,
+                  detail: g.detail || '',
+                  lat: parseFloat(g.lat),
+                  lon: parseFloat(g.lon)
+                });
+              }
+            });
+          }
+        }
+      } catch (e) {}
+
+      // 3. QWeather Official Domestic GeoAPI (~40ms in China)
+      try {
+        const qKeyObj = apiKeys.find(k => k.provider === 'qweather') || { apiHost: 'mk487vpakf.re.qweatherapi.com', key: 'cf7b27f979ec43d08e7d98792f2115c4' };
+        const qHost = (qKeyObj.apiHost || 'mk487vpakf.re.qweatherapi.com').replace(/^https?:\/\//, '').replace(/\/$/, '');
+        const strippedQ = q.replace(/(寺|街道|路|镇|新区|区|站|商圈|公园|广场)$/g, '') || q;
+        const queriesToTry = strippedQ !== q ? [q, strippedQ] : [q];
+
+        for (let qi = 0; qi < queriesToTry.length; qi++) {
+          const qwGeoUrl = `https://${qHost}/geo/v2/city/lookup?location=${encodeURIComponent(queriesToTry[qi])}&key=${encodeURIComponent(qKeyObj.key)}`;
+          const qwData = await fetchJsonSmart(qwGeoUrl);
+          if (qwData && qwData.code === '200' && Array.isArray(qwData.location)) {
+            qwData.location.slice(0, 4).forEach(loc => {
+              const fullName = formatQWeatherLocName(loc);
+              if (!candidates.some(c => c.name === fullName)) {
+                candidates.push({
+                  name: fullName,
+                  detail: `${loc.country || '中国'} · ${loc.adm1 || ''}`,
+                  lat: parseFloat(loc.lat),
+                  lon: parseFloat(loc.lon)
+                });
+              }
+            });
+            if (candidates.length > 0) break;
+          }
+        }
+      } catch (e) {}
+
+      if (candidates.length === 0) {
+        resBox.innerHTML = `<div style="font-size:0.78rem;color:#be123c;padding:6px;">未找到「${q}」，请尝试输入所在区县名或在下方手动填写坐标</div>`;
+        return;
+      }
+
+      // Auto-fill the first best match into the input boxes
+      const best = candidates[0];
+      document.getElementById('locNameInput').value = best.name;
+      document.getElementById('locLatInput').value = Number(best.lat).toFixed(4);
+      document.getElementById('locLonInput').value = Number(best.lon).toFixed(4);
+
+      // Render clickable candidate list so user can add with 1 tap
+      resBox.innerHTML = candidates.slice(0, 5).map((c) => `
+        <div class="crud-item" style="border-color:rgba(20,184,166,0.45);">
+          <div style="flex:1;min-width:160px;">
+            <div style="font-weight:800;font-size:0.82rem;">📍 ${c.name}</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);">${c.detail} (${Number(c.lat).toFixed(4)}°N, ${Number(c.lon).toFixed(4)}°E)</div>
+          </div>
+          <button class="btn btn-success" onclick="quickAddPreset('${c.name.replace(/'/g, '')}', ${Number(c.lat).toFixed(4)}, ${Number(c.lon).toFixed(4)}); document.getElementById('locSearchResults').innerHTML='';">
+            ➕ 一键添加
+          </button>
+        </div>
+      `).join('');
+    }
+
+    let gpsRequestPending = false;
+
+    window.onNativeGpsResult = async function(lat, lon) {
+      if (!gpsRequestPending) return;
+      gpsRequestPending = false;
+
+      const fixedLat = Number(lat).toFixed(4);
+      const fixedLon = Number(lon).toFixed(4);
+      document.getElementById('locLatInput').value = fixedLat;
+      document.getElementById('locLonInput').value = fixedLon;
+
+      let resolvedName = '';
+
+      // 1. Try Android Native Domestic Reverse Geocoder first (~20ms, street-level)
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.reverseGeocode === 'function') {
+          const nativeName = window.AndroidBridge.reverseGeocode( parseFloat(fixedLat), parseFloat(fixedLon) );
+          if (nativeName && nativeName.trim()) {
+            resolvedName = nativeName.trim();
+          }
+        }
+      } catch (e) {}
+
+      // 2. Fallback to QWeather official domestic reverse city/district lookup (~40ms)
+      if (!resolvedName) {
+        try {
+          const qKeyObj = apiKeys.find(k => k.provider === 'qweather') || { apiHost: 'mk487vpakf.re.qweatherapi.com', key: 'cf7b27f979ec43d08e7d98792f2115c4' };
+          const qHost = (qKeyObj.apiHost || 'mk487vpakf.re.qweatherapi.com').replace(/^https?:\/\//, '').replace(/\/$/, '');
+          const qwUrl = `https://${qHost}/geo/v2/city/lookup?location=${fixedLon},${fixedLat}&key=${encodeURIComponent(qKeyObj.key)}`;
+          const qwData = await fetchJsonSmart(qwUrl);
+          if (qwData && qwData.code === '200' && Array.isArray(qwData.location) && qwData.location.length > 0) {
+            resolvedName = formatQWeatherLocName(qwData.location[0]);
+          }
+        } catch (e) {}
+      }
+
+      if (!resolvedName) {
+        resolvedName = `当前位置 (${fixedLat}, ${fixedLon})`;
+      }
+
+      document.getElementById('locNameInput').value = resolvedName;
+      document.getElementById('editingLocId').value = '';
+      saveOrUpdateLocation();
+      showToast('🎯 GPS定位已自动加入常用地址', `${resolvedName}\n坐标：${fixedLat}°N, ${fixedLon}°E`);
+    };
+
+    function locateByGPS() {
+      gpsRequestPending = true;
+      showToast('🎯 正在获取手机GPS定位...', '获取到经纬度后将自动解析地名并加入常用地址');
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.requestNativeLocation === 'function') {
+          window.AndroidBridge.requestNativeLocation();
+          return;
+        }
+      } catch (e) {}
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            window.onNativeGpsResult(pos.coords.latitude, pos.coords.longitude);
+          },
+          () => { gpsRequestPending = false; },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      }
+    }
+
+    function saveOrUpdateLocation() {
+      const name = document.getElementById('locNameInput').value.trim();
+      const lat = parseFloat(document.getElementById('locLatInput').value);
+      const lon = parseFloat(document.getElementById('locLonInput').value);
+      const editId = document.getElementById('editingLocId').value;
+
+      if (!name || isNaN(lat) || isNaN(lon)) {
+        showToast('提示', '请填写完整的地点名称、纬度和经度');
+        return;
+      }
+
+      if (editId) {
+        const target = locations.find(l => l.id === editId);
+        if (target) {
+          target.name = name;
+          target.lat = lat;
+          target.lon = lon;
+        }
+        document.getElementById('editingLocId').value = '';
+        document.getElementById('btnSaveLoc').textContent = '➕ 保存到常用地点';
+      } else {
+        // Check if same name or same coordinates already exist to prevent duplicates
+        const existing = locations.find(
+          l => l.name === name || (Math.abs(l.lat - lat) < 0.0005 && Math.abs(l.lon - lon) < 0.0005)
+        );
+        if (existing) {
+          existing.name = name;
+          existing.lat = lat;
+          existing.lon = lon;
+          activeLocId = existing.id;
+        } else {
+          const newId = 'loc_' + Date.now();
+          locations.push({ id: newId, name, lat, lon, isDefault: false });
+          activeLocId = newId;
+        }
+      }
+
+      document.getElementById('locNameInput').value = '';
+      document.getElementById('locLatInput').value = '';
+      document.getElementById('locLonInput').value = '';
+      saveLocationsToStorage();
+      renderLocationBar();
+      renderLocationsCrud();
+      refreshWeather(true);
+    }
+
+    function editLocation(id) {
+      const loc = locations.find(l => l.id === id);
+      if (!loc) return;
+      document.getElementById('locNameInput').value = loc.name;
+      document.getElementById('locLatInput').value = loc.lat;
+      document.getElementById('locLonInput').value = loc.lon;
+      document.getElementById('editingLocId').value = loc.id;
+      document.getElementById('btnSaveLoc').textContent = '💾 保存修改';
+    }
+
+    function setDefaultLocation(id) {
+      locations.forEach(l => { l.isDefault = (l.id === id); });
+      activeLocId = id;
+      saveLocationsToStorage();
+      renderLocationBar();
+      renderLocationsCrud();
+      refreshWeather(true);
+    }
+
+    function deleteLocation(id) {
+      if (locations.length <= 1) {
+        showToast('提示', '至少需保留 1 个监测地点');
+        return;
+      }
+      locations = locations.filter(l => l.id !== id);
+      if (activeLocId === id) activeLocId = locations[0].id;
+      saveLocationsToStorage();
+      renderLocationBar();
+      renderLocationsCrud();
+      refreshWeather(true);
+    }
+
+    // Native HTTP GET bridge (bypasses Android WebView file:// CORS restrictions for Caiyun & QWeather)
+    async function fetchJsonSmart(url) {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.httpGet === 'function') {
+          const raw = window.AndroidBridge.httpGet(url);
+          if (raw) {
+            return JSON.parse(raw);
+          }
+        }
+      } catch (e) {}
+      const res = await fetch(url);
+      return await res.json();
+    }
+
+    // Multi-Key Failover Pool CRUD
+    function renderApiKeysCrud() {
+      const container = document.getElementById('apiKeysCrudList');
+      container.innerHTML = '';
+      if (apiKeys.length === 0) {
+        container.innerHTML = `<div style="font-size:0.78rem;color:var(--text-muted);padding:8px;">当前未添加彩云/和风 Key，正自动使用免费的 Open-Meteo 实时气象雷达保底。你可以添加任意多个 Key，系统会按顺序用完所有 Key 额度后再回退 Open-Meteo。</div>`;
+        return;
+      }
+
+      apiKeys.forEach((k, idx) => {
+        const statusMap = {
+          ready: '<span style="color:#0f766e;"><span class="dot dot-mint"></span>可用 (正常)</span>',
+          exhausted: '<span style="color:#b45309;"><span class="dot dot-amber"></span>今日额度已满</span>',
+          error: '<span style="color:#be123c;"><span class="dot dot-rose"></span>Key无效</span>'
+        };
+        const masked = k.key.length > 6 ? (k.key.slice(0, 4) + '****' + k.key.slice(-4)) : k.key;
+        const row = document.createElement('div');
+        row.className = 'crud-item';
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:800;font-size:0.82rem;">
+              #${idx + 1} [${k.provider === 'caiyun' ? '彩云天气' : '和风天气'}] ${k.note || '未命名Key'}
+            </div>
+            <div style="font-size:0.72rem;color:var(--text-muted);">
+              Key: <code>${masked}</code> · ${statusMap[k.status] || statusMap.ready} · 今日已成功调用 <strong>${k.usedToday || 0}</strong> 次
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="testSingleApiKey('${k.id}')">⚡ 验活</button>
+            <button class="btn" onclick="moveKeyOrder(${idx}, -1)">⬆️</button>
+            <button class="btn" onclick="moveKeyOrder(${idx}, 1)">⬇️</button>
+            <button class="btn" onclick="editApiKey('${k.id}')">✏️ 改</button>
+            <button class="btn btn-danger" onclick="deleteApiKey('${k.id}')">🗑️ 删</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    async function testSingleApiKey(id) {
+      const k = apiKeys.find(item => item.id === id);
+      if (!k) return;
+      const loc = getActiveLocation();
+      showToast('⚡ 正在测试 Key 连通性...', `正在请求 ${k.provider === 'caiyun' ? '彩云天气' : '和风天气'} 接口...`);
+
+      try {
+        if (k.provider === 'caiyun') {
+          const url = `https://api.caiyunapp.com/v2.6/${encodeURIComponent(k.key)}/${loc.lon},${loc.lat}/weather?dailysteps=7&hourlysteps=24&alert=true`;
+          const d = await fetchJsonSmart(url);
+          if (d && d.status === 'ok' && d.result) {
+            k.status = 'ready';
+            k.usedToday = (k.usedToday || 0) + 1;
+            saveApiKeysToStorage();
+            renderApiKeysCrud();
+              await applyCaiyunWeatherData(d, k, loc);
+            showToast(
+              '✅ 彩云天气 Token 验证成功！',
+              `状态：active (额度充足)\n当前实测：${weatherData.current.temp}°C · 湿度 ${weatherData.current.humidity}%\n预报关键句：${d.result.forecast_keypoint || '数据已同步'}`
+            );
+            return;
+          }
+          showToast('⚠️ 彩云返回提示', JSON.stringify(d).slice(0, 140));
+        } else {
+          const qHost = (k.apiHost || 'mk487vpakf.re.qweatherapi.com').replace(/^https?:\/\//, '').replace(/\/$/, '');
+          const url = `https://${qHost}/v7/weather/now?location=${loc.lon},${loc.lat}&key=${encodeURIComponent(k.key)}`;
+          const d = await fetchJsonSmart(url);
+          if (d && d.code === '200') {
+            k.status = 'ready';
+            k.usedToday = (k.usedToday || 0) + 1;
+            saveApiKeysToStorage();
+            renderApiKeysCrud();
+            await fetchAndApplyQWeatherFull(qHost, k, loc, d);
+            showToast('✅ 和风天气 Key 验证成功！', `实测：${d.now.text} · ${d.now.temp}°C · 湿度 ${d.now.humidity}%`);
+            return;
+          }
+          if (d && d.error && d.error.title === 'Invalid Host') {
+            showToast('⚠️ 需填写和风专属 API Host', '请填入和风控制台「设置 -> API Host」专属域名');
+            return;
+          }
+          showToast('⚠️ 和风返回提示', `返回信息：${d ? (d.code || JSON.stringify(d.error || d)) : '未知'}`);
+        }
+      } catch (e) {
+        showToast('网络提示', '请求异常：' + e.message);
+      }
+    }
+
+    async function applyCaiyunWeatherData(d, k, loc) {
+      const res = d.result;
+      if (res.realtime) {
+        weatherData.current.temp = Number(res.realtime.temperature).toFixed(1);
+        weatherData.current.humidity = Math.round(Number(res.realtime.humidity) * 100);
+        weatherData.current.wind = res.realtime.wind ? Number(res.realtime.wind.speed).toFixed(1) : 5.0;
+        weatherData.current.skycon = res.realtime.skycon || '';
+        weatherData.current.text = '';
+        weatherData.keypoint = res.forecast_keypoint || (res.hourly ? res.hourly.description : '');
+      }
+      if (res.hourly && res.hourly.precipitation && res.hourly.temperature) {
+        const pArr = res.hourly.precipitation.slice(0, 24);
+        const tArr = res.hourly.temperature.slice(0, 24);
+        weatherData.hourly24.time = pArr.map(item => {
+          const dt = item.datetime || '';
+          return dt.length >= 16 ? dt.substring(11, 16) : dt;
+        });
+        weatherData.hourly24.prob = pArr.map(item => Math.round(item.probability || 0));
+        weatherData.hourly24.rain = pArr.map(item => Number((item.value || 0).toFixed(2)));
+        weatherData.hourly24.temp = tArr.map(item => Math.round(item.value || 18));
+      }
+
+      const wkNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const outDaily = [];
+
+      if (res.daily && res.daily.precipitation && res.daily.temperature && res.daily.skycon) {
+        const skyMap = {
+          CLEAR_DAY: ['☀️', '晴朗无雨'],
+          CLEAR_NIGHT: ['🌙', '晴朗无雨'],
+          PARTLY_CLOUDY_DAY: ['🌤️', '多云清爽'],
+          PARTLY_CLOUDY_NIGHT: ['⛅', '多云'],
+          CLOUDY: ['☁️', '阴天'],
+          LIGHT_HAZE: ['🌫️', '轻度雾霾'],
+          MODERATE_HAZE: ['🌫️', '中度霾'],
+          HEAVY_HAZE: ['🌫️', '重度霾'],
+          LIGHT_RAIN: ['🌦️', '小雨'],
+          MODERATE_RAIN: ['🌧️', '中雨'],
+          HEAVY_RAIN: ['⛈️', '大雨'],
+          STORM_RAIN: ['⛈️', '暴雨']
+        };
+        const len = Math.min(7, res.daily.precipitation.length);
+        for (let i = 0; i < len; i++) {
+          const pItem = res.daily.precipitation[i];
+          const tItem = res.daily.temperature[i];
+          const sItem = res.daily.skycon[i];
+          const dateStr = (pItem.date || '').slice(0, 10);
+          const dtObj = new Date(dateStr + 'T00:00:00');
+          const wk = wkNames[dtObj.getDay()] || '';
+          const shortDate = dateStr.slice(5).replace('-', '/');
+          const dayLabel = i === 0 ? `今天 (${wk})` : (i === 1 ? `明天 (${wk})` : (i === 2 ? `后天 (${wk})` : wk));
+
+          const prob = Math.round(pItem.probability || 0);
+          const rainMax = Number((pItem.max || 0).toFixed(1));
+          const skyInfo = skyMap[sItem.value] || ['⛅', '多云'];
+          const isRainy = sItem.value.includes('RAIN') || prob >= 50 || rainMax >= 1.0;
+
+          outDaily.push({
+            day: dayLabel,
+            date: shortDate,
+            icon: skyInfo[0],
+            desc: skyInfo[1],
+            temp: `${Math.round(tItem.min)}°~${Math.round(tItem.max)}°C`,
+            prob: prob,
+            rain: rainMax,
+            status: isRainy ? 'no' : (prob >= 25 ? 'careful' : 'yes'),
+            label: isRainy ? '有雨 · 勿外晾' : (prob >= 25 ? '多云 · 短时晒' : '晴好 · 宜晾晒'),
+            tip: isRainy
+              ? `彩云预报有${skyInfo[1]}(概率${prob}%)，请勿露天晾衣`
+              : `全天${skyInfo[1]}无雨，适合露天洗晒衣物`
+          });
+        }
+      }
+
+      // 彩云个人免费版默认仅返回 3 天 daily 数据，自动使用和风 7d 或 Open-Meteo 7d 补齐第 4~7 天，确保完整展示 7 天！
+      if (outDaily.length < 7) {
+        try {
+          const qKeyObj = apiKeys.find(item => item.provider === 'qweather') || { apiHost: 'mk487vpakf.re.qweatherapi.com', key: 'cf7b27f979ec43d08e7d98792f2115c4' };
+          const qHost = (qKeyObj.apiHost || 'mk487vpakf.re.qweatherapi.com').replace(/^https?:\/\//, '').replace(/\/$/, '');
+          const dUrl = `https://${qHost}/v7/weather/7d?location=${loc.lon},${loc.lat}&key=${encodeURIComponent(qKeyObj.key)}`;
+          const dd = await fetchJsonSmart(dUrl);
+          if (dd && dd.code === '200' && Array.isArray(dd.daily) && dd.daily.length >= 7) {
+            for (let i = outDaily.length; i < 7; i++) {
+              const item = dd.daily[i];
+              const dtObj = new Date(item.fxDate + 'T00:00:00');
+              const wk = wkNames[dtObj.getDay()] || '';
+              const shortDate = item.fxDate.slice(5).replace('-', '/');
+              const dayLabel = i === 0 ? `今天 (${wk})` : (i === 1 ? `明天 (${wk})` : (i === 2 ? `后天 (${wk})` : wk));
+              const rainVal = parseFloat(item.precip || '0');
+              const isRain = item.textDay.includes('雨') || item.textNight.includes('雨') || rainVal >= 1.0;
+              outDaily.push({
+                day: dayLabel,
+                date: shortDate,
+                icon: isRain ? '🌧️' : (item.textDay.includes('晴') ? '☀️' : '⛅'),
+                desc: item.textDay === item.textNight ? item.textDay : `${item.textDay}转${item.textNight}`,
+                temp: `${item.tempMin}°~${item.tempMax}°C`,
+                prob: isRain ? 75 : 10,
+                rain: rainVal,
+                status: isRain ? 'no' : 'yes',
+                label: isRain ? '有雨 · 勿外晾' : '晴好 · 宜晾晒',
+                tip: isRain ? `预计${item.textDay}转${item.textNight}(${rainVal}mm)，请勿外晾` : `全天无雨(${item.textDay})，适合洗晒`
+              });
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (outDaily.length < 7) {
+        try {
+          const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=7`;
+          const omData = await fetchJsonSmart(omUrl);
+          if (omData && omData.daily && Array.isArray(omData.daily.time)) {
+            for (let i = outDaily.length; i < 7 && i < omData.daily.time.length; i++) {
+              const dStr = omData.daily.time[i];
+              const dtObj = new Date(dStr + 'T00:00:00');
+              const wk = wkNames[dtObj.getDay()] || '';
+              const shortDate = dStr.slice(5).replace('-', '/');
+              const dayLabel = i === 0 ? `今天 (${wk})` : (i === 1 ? `明天 (${wk})` : (i === 2 ? `后天 (${wk})` : wk));
+              const prob = Math.round(omData.daily.precipitation_probability_max[i] || 0);
+              const rainSum = Number((omData.daily.precipitation_sum[i] || 0).toFixed(1));
+              const tMin = Math.round(omData.daily.temperature_2m_min[i] || 10);
+              const tMax = Math.round(omData.daily.temperature_2m_max[i] || 18);
+              const code = omData.daily.weather_code[i] || 0;
+              const isRain = code >= 51 || prob >= 50 || rainSum >= 1.0;
+              const desc = code >= 61 ? '中到大雨' : (code >= 51 ? '小雨' : (code >= 2 ? '多云' : '晴朗'));
+              outDaily.push({
+                day: dayLabel,
+                date: shortDate,
+                icon: isRain ? '🌧️' : (code >= 2 ? '⛅' : '☀️'),
+                desc,
+                temp: `${tMin}°~${tMax}°C`,
+                prob,
+                rain: rainSum,
+                status: isRain ? 'no' : (prob >= 25 ? 'careful' : 'yes'),
+                label: isRain ? '有雨 · 勿外晾' : (prob >= 25 ? '多云 · 短时晒' : '晴好 · 宜晾晒'),
+                tip: isRain ? `预计有${desc}(概率${prob}%)，切勿露天晾衣` : `全天${desc}无雨，适宜露天晾晒`
+              });
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (outDaily.length > 0) {
+        weatherData.daily7 = outDaily;
+      }
+
+      const nowStr = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+      weatherData.updatedAt = nowStr;
+      weatherData.sourceName = '彩云天气';
+      saveWeatherCacheForActiveLoc();
+      applyTheme();
+      renderWeatherUI();
+      syncWithAndroidNative();
+    }
+
+    async function fetchAndApplyQWeatherFull(qHost, k, loc, dNow) {
+      if (dNow && dNow.now) {
+        weatherData.current.temp = parseFloat(dNow.now.temp);
+        weatherData.current.humidity = parseInt(dNow.now.humidity, 10);
+        weatherData.current.wind = parseFloat(dNow.now.windSpeed);
+        weatherData.current.text = dNow.now.text || '';
+        weatherData.current.skycon = '';
+        weatherData.keypoint = '';
+      }
+      try {
+        const hUrl = `https://${qHost}/v7/weather/24h?location=${loc.lon},${loc.lat}&key=${encodeURIComponent(k.key)}`;
+        const hd = await fetchJsonSmart(hUrl);
+        if (hd && hd.code === '200' && hd.hourly && hd.hourly.length) {
+          weatherData.hourly24.time = hd.hourly.map(item => (item.fxTime || '').substring(11, 16));
+          weatherData.hourly24.temp = hd.hourly.map(item => parseInt(item.temp || '18', 10));
+          weatherData.hourly24.prob = hd.hourly.map(item => parseInt(item.pop || '0', 10));
+          weatherData.hourly24.rain = hd.hourly.map(item => parseFloat(item.precip || '0'));
+        }
+      } catch (e) {}
+
+      try {
+        const dUrl = `https://${qHost}/v7/weather/7d?location=${loc.lon},${loc.lat}&key=${encodeURIComponent(k.key)}`;
+        const dd = await fetchJsonSmart(dUrl);
+        if (dd && dd.code === '200' && dd.daily && dd.daily.length) {
+          const wkNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+          weatherData.daily7 = dd.daily.map((item, i) => {
+            const dtObj = new Date(item.fxDate + 'T00:00:00');
+            const wk = wkNames[dtObj.getDay()] || '';
+            const shortDate = item.fxDate.slice(5).replace('-', '/');
+            const dayLabel = i === 0 ? `今天 (${wk})` : (i === 1 ? `明天 (${wk})` : `周${wk.slice(1)}`);
+            const rainVal = parseFloat(item.precip || '0');
+            const isRain = item.textDay.includes('雨') || item.textNight.includes('雨') || rainVal >= 1.0;
+            return {
+              day: dayLabel,
+              date: shortDate,
+              icon: isRain ? '🌧️' : (item.textDay.includes('晴') ? '☀️' : '⛅'),
+              desc: `${item.textDay}转${item.textNight}`,
+              temp: `${item.tempMin}°~${item.tempMax}°C`,
+              prob: isRain ? 80 : 10,
+              rain: rainVal,
+              status: isRain ? 'no' : 'yes',
+              label: isRain ? '有雨 · 勿外晾' : '晴好 · 宜晾晒',
+              tip: isRain ? `预计${item.textDay}转${item.textNight}(${rainVal}mm)，请勿外晾` : `全天无雨(${item.textDay})，适合洗晒`
+            };
+          });
+        }
+      } catch (e) {}
+
+      const nowStr = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+      weatherData.updatedAt = nowStr;
+      weatherData.sourceName = '和风天气';
+      saveWeatherCacheForActiveLoc();
+      applyTheme();
+      renderWeatherUI();
+      syncWithAndroidNative();
+    }
+
+    function saveOrUpdateApiKey() {
+      const provider = document.getElementById('keyProviderInput').value;
+      const note = document.getElementById('keyNoteInput').value.trim();
+      const apiHost = document.getElementById('keyHostInput').value.trim();
+      const rawVal = document.getElementById('keyValueInput').value.trim();
+      const editId = document.getElementById('editingKeyId').value;
+
+      if (!rawVal) {
+        showToast('提示', '请输入或粘贴 Key');
+        return;
+      }
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      if (editId) {
+        const target = apiKeys.find(k => k.id === editId);
+        if (target) {
+          target.provider = provider;
+          target.note = note || target.note;
+          target.apiHost = apiHost;
+          target.key = rawVal;
+          target.status = 'ready';
+        }
+        document.getElementById('editingKeyId').value = '';
+        document.getElementById('btnSaveKey').textContent = '➕ 添加';
+      } else {
+        // Support pasting multiple keys separated by newline/comma/space
+        const parts = rawVal.split(/[\n,\s]+/).map(s => s.trim()).filter(Boolean);
+        parts.forEach((p, idx) => {
+          apiKeys.push({
+            id: 'key_' + Date.now() + '_' + idx,
+            provider,
+            note: parts.length > 1 ? `${note || 'Key'}_${idx + 1}` : (note || `Key_${apiKeys.length + 1}`),
+            apiHost,
+            key: p,
+            status: 'ready',
+            usedToday: 0,
+            quotaDate: todayStr
+          });
+        });
+      }
+
+      document.getElementById('keyNoteInput').value = '';
+      document.getElementById('keyHostInput').value = '';
+      document.getElementById('keyValueInput').value = '';
+      saveApiKeysToStorage();
+      renderApiKeysCrud();
+      refreshWeather(true);
+    }
+
+    function editApiKey(id) {
+      const k = apiKeys.find(item => item.id === id);
+      if (!k) return;
+      document.getElementById('keyProviderInput').value = k.provider;
+      document.getElementById('keyNoteInput').value = k.note;
+      document.getElementById('keyHostInput').value = k.apiHost || '';
+      document.getElementById('keyValueInput').value = k.key;
+      document.getElementById('editingKeyId').value = k.id;
+      document.getElementById('btnSaveKey').textContent = '💾 保存修改';
+    }
+
+    function deleteApiKey(id) {
+      apiKeys = apiKeys.filter(k => k.id !== id);
+      saveApiKeysToStorage();
+      renderApiKeysCrud();
+    }
+
+    function moveKeyOrder(idx, dir) {
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= apiKeys.length) return;
+      const tmp = apiKeys[idx];
+      apiKeys[idx] = apiKeys[targetIdx];
+      apiKeys[targetIdx] = tmp;
+      saveApiKeysToStorage();
+      renderApiKeysCrud();
+    }
+
+    function resetAllKeysQuota() {
+      apiKeys.forEach(k => { k.status = 'ready'; });
+      saveApiKeysToStorage();
+      renderApiKeysCrud();
+      showToast('✅ 已重置所有 Key 状态', '所有彩云/和风 Key 已恢复为可用状态，将从第 1 个 Key 开始依次调用。');
+    }
+
+    // Multi-Key Sequential Failover -> Open-Meteo Fallback
+    async function refreshWeather(manualTrigger) {
+      const loc = getActiveLocation();
+      let fetchedSuccess = false;
+      let usedSourceLabel = 'Open-Meteo 实时雷达';
+
+      // Step 1: Try user's API keys sequentially via native CORS-free bridge
+      for (let i = 0; i < apiKeys.length; i++) {
+        const k = apiKeys[i];
+        if (k.status === 'exhausted') continue;
+
+        try {
+          if (k.provider === 'qweather') {
+            const qHost = (k.apiHost || 'mk487vpakf.re.qweatherapi.com').replace(/^https?:\/\//, '').replace(/\/$/, '');
+            const url = `https://${qHost}/v7/weather/now?location=${loc.lon},${loc.lat}&key=${encodeURIComponent(k.key)}`;
+            const d = await fetchJsonSmart(url);
+            if (d && d.code === '200' && d.now) {
+              k.usedToday = (k.usedToday || 0) + 1;
+              k.status = 'ready';
+              usedSourceLabel = `和风天气 (#${i + 1} ${k.note})`;
+              await fetchAndApplyQWeatherFull(qHost, k, loc, d);
+              fetchedSuccess = true;
+              break;
+            } else if (d && (d.code === '402' || d.code === '429')) {
+              k.status = 'exhausted';
+            } else if (d && (d.code === '401' || d.code === '403' || (d.error && d.error.status === 403))) {
+              k.status = 'error';
+            }
+          } else if (k.provider === 'caiyun') {
+            const url = `https://api.caiyunapp.com/v2.6/${encodeURIComponent(k.key)}/${loc.lon},${loc.lat}/weather?dailysteps=7&hourlysteps=24&alert=true`;
+            const d = await fetchJsonSmart(url);
+            if (d && d.status === 'ok' && d.result) {
+              k.usedToday = (k.usedToday || 0) + 1;
+              k.status = 'ready';
+              usedSourceLabel = `彩云天气 (#${i + 1} ${k.note})`;
+            await applyCaiyunWeatherData(d, k, loc);
+              fetchedSuccess = true;
+              break;
+            } else if (d && d.status === 'failed') {
+              const errStr = String(d.error || '').toLowerCase();
+              if (errStr.includes('quota') || errStr.includes('limit') || errStr.includes('exceed')) {
+                k.status = 'exhausted';
+              } else if (errStr.includes('token') || errStr.includes('invalid')) {
+                k.status = 'error';
+              }
+            }
+          }
+        } catch (e) {
+          // Do NOT mark as exhausted on browser CORS/network hiccup
+        }
+      }
+      saveApiKeysToStorage();
+      renderApiKeysCrud();
+
+      if (fetchedSuccess) {
+        if (manualTrigger) {
+          showToast('✅ 彩云/和风气象已同步', `监测点：${loc.name}\n数据源：${usedSourceLabel}\n${weatherData.keypoint || ''}`);
+        }
+        return;
+      }
+
+      // Step 2: Always fetch 24h & 7-day forecast (or full fallback) from Open-Meteo
+      try {
+        const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=temperature_2m,precipitation_probability,precipitation,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=7`;
+        const res = await fetch(omUrl);
+        if (res.ok) {
+          const data = await res.json();
+          if (!fetchedSuccess && data.current) {
+            weatherData.current.temp = data.current.temperature_2m;
+            weatherData.current.humidity = data.current.relative_humidity_2m;
+            weatherData.current.wind = data.current.wind_speed_10m;
+            weatherData.current.code = data.current.weather_code;
+            weatherData.current.skycon = '';
+            weatherData.current.text = '';
+            usedSourceLabel = apiKeys.length > 0 ? 'Open-Meteo (所有Key已用完自动保底)' : 'Open-Meteo 实时雷达';
+          }
+          if (data.hourly && data.hourly.time) {
+            const nowHour = new Date().getHours();
+            weatherData.hourly24.time = data.hourly.time.slice(nowHour, nowHour + 24).map(t => t.split('T')[1]);
+            weatherData.hourly24.temp = data.hourly.temperature_2m.slice(nowHour, nowHour + 24);
+            weatherData.hourly24.prob = data.hourly.precipitation_probability.slice(nowHour, nowHour + 24);
+            weatherData.hourly24.rain = data.hourly.precipitation.slice(nowHour, nowHour + 24);
+          }
+          if (data.daily && data.daily.time) {
+            const wkNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+            weatherData.daily7 = data.daily.time.slice(0, 7).map((dStr, idx) => {
+              const dtObj = new Date(dStr + 'T00:00:00');
+              const wk = wkNames[dtObj.getDay()] || '';
+              const shortDate = dStr.slice(5).replace('-', '/');
+              const dayLabel = idx === 0 ? `今天 (${wk})` : (idx === 1 ? `明天 (${wk})` : wk);
+              const prob = Math.round(data.daily.precipitation_probability_max[idx] || 0);
+              const rainSum = Number((data.daily.precipitation_sum[idx] || 0).toFixed(1));
+              const tMin = Math.round(data.daily.temperature_2m_min[idx] || 10);
+              const tMax = Math.round(data.daily.temperature_2m_max[idx] || 18);
+              const code = data.daily.weather_code[idx] || 0;
+              const isRain = code >= 51 || prob >= 50 || rainSum >= 1.0;
+              const desc = code >= 61 ? '中到大雨' : (code >= 51 ? '小雨' : (code >= 2 ? '多云' : '晴朗'));
+              return {
+                day: dayLabel,
+                date: shortDate,
+                icon: isRain ? '🌧️' : (code >= 2 ? '⛅' : '☀️'),
+                desc,
+                temp: `${tMin}°~${tMax}°C`,
+                prob,
+                rain: rainSum,
+                status: isRain ? 'no' : (prob >= 25 ? 'careful' : 'yes'),
+                label: isRain ? '有雨 · 勿外晾' : (prob >= 25 ? '多云 · 短时晒' : '晴好 · 宜晾晒'),
+                tip: isRain ? `预计有${desc}(概率${prob}%)，切勿露天晾衣` : `全天${desc}无雨，适宜露天晾晒`
+              };
+            });
+          }
+          const nowStr = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+          weatherData.updatedAt = nowStr;
+          weatherData.sourceName = 'Open-Meteo';
+          saveWeatherCacheForActiveLoc();
+        }
+      } catch (e) {}
+
+      applyTheme();
+      renderWeatherUI();
+      syncWithAndroidNative();
+
+      if (manualTrigger) {
+        showToast('✓ 实时气象已同步', `数据源：${weatherData.sourceName}`);
+      }
+    }
+
+    function formatShortDayTag(d) {
+      if (!d) return '';
+      if (d.day.includes('今天')) return `${d.date}今天`;
+      if (d.day.includes('明天')) return `${d.date}明天`;
+      const wkMatch = d.day.match(/周[一二三四五六日]/);
+      return wkMatch ? `${ wkMatch[0] }(${d.date})` : `${d.day}(${d.date})`;
+    }
+
+    function computeDynamicPlanSummaries() {
+      const dList = weatherData.daily7 || [];
+      const rainDays = dList.filter(d => d.status === 'no');
+      const sunnyDays = dList.filter(d => d.status === 'yes');
+
+      const rainSummary = rainDays.length > 0
+        ? rainDays.map(d => `${formatShortDayTag(d)} ${d.desc}`).join('、')
+        : '全周无明显降雨，均可安心晾晒';
+
+      const sunSummary = sunnyDays.length > 0
+        ? sunnyDays.map(d => `${formatShortDayTag(d)} ${d.desc}`).join('、')
+        : '近期阴雨较多，建议短时晾晒';
+
+      const tomorrow = dList[1];
+      const tomorrowShort = tomorrow
+        ? `明天${(tomorrow.day.match(/周[一二三四五六日]/) || [''])[0]}：${tomorrow.desc} (${tomorrow.temp}) · ${tomorrow.status === 'no' ? '勿外晾' : '适宜洗晒'}`
+        : '明日天气已同步';
+
+      const todayTonightRain = Math.max(...(weatherData.hourly24.prob || [0]).slice(0, 8)) >= (settings.probThreshold || 50);
+      const tonightPart = todayTonightRain
+        ? `⚠️ 近期有雨，室外衣物请及时收回`
+        : `☀️ 当前无雨 (${weatherData.current.temp}°C / 湿度${weatherData.current.humidity}%)`;
+
+      const ongoingFooter = `${tonightPart}\n📅 ${tomorrowShort}`;
+      return { rainSummary, sunSummary, tomorrowShort, ongoingFooter };
+    }
+
+    function renderWeatherUI() {
+      const loc = getActiveLocation();
+      const leadH = parseInt(settings.leadHours || 2, 10);
+      const thresh = parseInt(settings.probThreshold || 50, 10);
+
+      const lblLead = document.getElementById('lblLeadHours');
+      if (lblLead) lblLead.textContent = leadH;
+      const cleanTime = String(weatherData.updatedAt || '').replace(/\s*\(.*?\)/g, '');
+      const cleanSource = String(weatherData.sourceName || '彩云天气').replace(/\s*\(.*?\)/g, '');
+      document.getElementById('cacheTimeLabel').textContent = `提前 ${leadH} 小时 · 概率 ≥ ${thresh}% 报警 · ${cleanTime} ${cleanSource}`;
+      document.getElementById('valTemp').textContent = Math.round(Number(weatherData.current.temp || 15));
+      document.getElementById('valHumidity').textContent = Math.round(Number(weatherData.current.humidity || 50));
+      document.getElementById('valWind').textContent = Math.round(Number(weatherData.current.wind || 5));
+
+      const probsWindow = weatherData.hourly24.prob.slice(0, leadH + 1);
+      const rainsWindow = weatherData.hourly24.rain.slice(0, leadH + 1);
+      const maxProbWindow = Math.max(...probsWindow);
+      const maxRainWindow = Math.max(...rainsWindow);
+
+      document.getElementById('valProb2h').textContent = maxProbWindow;
+
+      const banner = document.getElementById('urgentBanner');
+      const isRainDanger = maxProbWindow >= thresh || maxRainWindow > 0;
+
+      // Only show forecast_keypoint if it's a real forecast sentence (not redundant "和风实测...")
+      const rawKp = String(weatherData.keypoint || '');
+      const kpText = (rawKp && !rawKp.includes('实测')) ? `${rawKp}。` : '';
+      if (isRainDanger) {
+        banner.className = 'urgent-banner';
+        document.getElementById('urgentTitle').textContent = `🌧️ 快收衣服 · 未来 ${leadH} 小时可能下雨`;
+        document.getElementById('urgentDesc').textContent = `${kpText}未来 ${leadH} 小时最高降水概率达 ${maxProbWindow}%（≥ ${thresh}% 阈值），若衣物还在露天晾晒，请尽快收回室内！`;
+      } else {
+        banner.className = 'urgent-banner safe';
+        document.getElementById('urgentTitle').textContent = `☀️ 放心晾晒 · 未来 ${leadH} 小时无雨`;
+        document.getElementById('urgentDesc').textContent = `${kpText}未来 ${leadH} 小时最高降水概率仅 ${maxProbWindow}%（低于 ${thresh}% 阈值），当前适合露天晾晒。`;
+      }
+
+      // Render 24-Hour Scrollable SVG: Temperature Curve + Rain Probability Histogram
+      renderScrollable24hSvg(thresh);
+
+      // Dynamically update 7-Day Rain & Sunny Summary Boxes (Never static!)
+      const dynPlan = computeDynamicPlanSummaries();
+      const rainSumEl = document.getElementById('rainDaysSummary');
+      const sunSumEl = document.getElementById('sunnyDaysSummary');
+      if (rainSumEl) rainSumEl.textContent = dynPlan.rainSummary;
+      if (sunSumEl) sunSumEl.textContent = dynPlan.sunSummary;
+
+      // Render 7-Day Calendar
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = '';
+      weatherData.daily7.forEach(d => {
+        const cls = d.status === 'no' ? 'rain-day' : (d.status === 'yes' ? 'sunny-day' : 'caution-day');
+        const tag = d.status === 'no' ? 'tag-no' : (d.status === 'yes' ? 'tag-yes' : 'tag-careful');
+        const el = document.createElement('div');
+        el.className = 'day-card ' + cls;
+        el.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.88rem;">${d.day} · ${d.date}</strong>
+            <span class="decision-tag ${tag}">${d.label}</span>
+          </div>
+          <div style="margin:4px 0;font-size:0.82rem;">${d.icon} <strong>${d.desc}</strong> (${d.temp}) · 💧概率 <strong>${d.prob}%</strong> · 🌧️雨量 <strong>${d.rain}mm</strong></div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">💡 ${d.tip}</div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function renderScrollable24hSvg(thresh) {
+      const container = document.getElementById('hourlyColorStrip');
+      if (!container) return;
+
+      const times = (weatherData.hourly24.time || []).slice(0, 24);
+      const probs = (weatherData.hourly24.prob || []).slice(0, 24);
+      const rains = (weatherData.hourly24.rain || []).slice(0, 24);
+      const temps = (weatherData.hourly24.temp || []).slice(0, 24).map(v => Math.round(v));
+      const n = times.length;
+      if (n === 0) return;
+
+      const colW = 58;
+      const svgW = n * colW;
+      const svgH = 224;
+
+      const minT = Math.min(...temps) - 1;
+      const maxT = Math.max(...temps) + 1;
+      const tRange = Math.max(4, maxT - minT);
+
+      // Y coordinates:
+      // Row 1 (0..44): Time (y=16) + Weather Emoji (y=38)
+      // Row 2 (58..118): Temperature Curve (y from 72 to 114, with label at y-9)
+      // Row 3 (136..204): Rain Probability Histogram Bars (baseline y=204, max height=54, % label above bar)
+      const curveTop = 74, curveBot = 114;
+      const barBase = 204, barMaxH = 52;
+
+      const isDarkScene = document.body.classList.contains('scene-night');
+      const textMainColor = isDarkScene ? '#f8fafc' : 'var(--text-main)';
+      const textSubColor = isDarkScene ? '#94a3b8' : 'var(--text-muted)';
+      const probDryColor = isDarkScene ? '#7dd3fc' : 'var(--svg-prob-dry)';
+      const probWetColor = isDarkScene ? '#fda4af' : 'var(--svg-prob-wet)';
+      const gridLineColor = isDarkScene ? 'rgba(255,255,255,0.10)' : 'var(--svg-grid)';
+
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const cx = i * colW + colW / 2;
+        const ty = curveBot - ((temps[i] - minT) / tRange) * (curveBot - curveTop);
+        pts.push({ x: cx, y: Number(ty.toFixed(1)), temp: temps[i] });
+      }
+
+      // Build smooth SVG path for temperature curve
+      let pathD = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i];
+        const p1 = pts[i + 1];
+        const midX = ((p0.x + p1.x) / 2).toFixed(1);
+        pathD += ` C ${midX} ${p0.y}, ${midX} ${p1.y}, ${p1.x} ${p1.y}`;
+      }
+
+      // Threshold dashed line Y in histogram section
+      const threshY = (barBase - (thresh / 100) * barMaxH).toFixed(1);
+
+      let colsSvg = '';
+      for (let i = 0; i < n; i++) {
+        const cx = i * colW + colW / 2;
+        const tLabel = i === 0 ? '现在' : times[i];
+        const p = Math.round(probs[i] || 0);
+        const r = rains[i] || 0;
+        const wet = p >= thresh || r > 0;
+        const icon = wet ? '🌧️' : (p >= 25 ? '⛅' : '☀️');
+
+        // Column subtle highlight if rainy
+        if (wet) {
+          colsSvg += `<rect x="${i * colW + 3}" y="2" width="${colW - 6}" height="${svgH - 4}" rx="10" fill="rgba(239,68,68,0.10)" />`;
+        }
+
+        // Top Time + Icon
+        colsSvg += `<text x="${cx}" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="${textSubColor}">${tLabel}</text>`;
+        colsSvg += `<text x="${cx}" y="38" text-anchor="middle" font-size="16">${icon}</text>`;
+
+        // Histogram Bar for Rain Probability (Soft Pastel Sky & Rose)
+        const bh = Math.max(4, Math.round((p / 100) * barMaxH));
+        const by = barBase - bh;
+        const barW = 22;
+        const barColor = wet ? '#fda4af' : '#7dd3fc';
+        colsSvg += `<rect x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" rx="7" fill="${barColor}" opacity="0.82" />`;
+        colsSvg += `<text x="${cx}" y="${by - 5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${wet ? probWetColor : probDryColor}">${p}%</text>`;
+        colsSvg += `<text x="${cx}" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="${wet ? probWetColor : textSubColor}">${wet ? '需收衣' : '无雨'}</text>`;
+      }
+
+      let tempNodesSvg = '';
+      for (let i = 0; i < pts.length; i++) {
+        const pt = pts[i];
+        tempNodesSvg += `<circle cx="${pt.x}" cy="${pt.y}" r="4" fill="#fdba74" stroke="#ffffff" stroke-width="2" />`;
+        tempNodesSvg += `<text x="${pt.x}" y="${pt.y - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${textMainColor}">${pt.temp}°</text>`;
+      }
+
+      container.innerHTML = `
+        <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="48" x2="${svgW}" y2="48" stroke="${gridLineColor}" stroke-width="1" />
+          <line x1="0" y1="128" x2="${svgW}" y2="128" stroke="${gridLineColor}" stroke-width="1" />
+          <line x1="0" y1="${threshY}" x2="${svgW}" y2="${threshY}" stroke="rgba(253,164,175,0.55)" stroke-width="1" stroke-dasharray="4,4" />
+          <line x1="0" y1="${barBase}" x2="${svgW}" y2="${barBase}" stroke="${gridLineColor}" stroke-width="1" />
+          ${colsSvg}
+          <path d="${pathD}" fill="none" stroke="#fdba74" stroke-width="2.8" stroke-linecap="round" />
+          ${tempNodesSvg}
+        </svg>
+      `;
+    }
+
+    function drawChart() {
+      const thresh = parseInt(settings.probThreshold || 50, 10);
+      renderScrollable24hSvg(thresh);
+    }
+
+    function syncGuardSwitchUI() {
+      const toggleEl = document.getElementById('guardToggle');
+      if (toggleEl) toggleEl.checked = Boolean(settings.guard);
+      const titleEl = document.getElementById('guardStatusTitle');
+      if (titleEl) {
+        titleEl.innerHTML = settings.guard
+          ? '<span class="dot dot-mint"></span>正在守护露天晾衣（每 10 分钟自动巡检）'
+          : '<span class="dot dot-muted"></span>当前未晾晒衣物（开启后每 10 分钟防雨巡检）';
+      }
+      const collectWrap = document.getElementById('collectBtnWrap');
+      if (collectWrap) {
+        collectWrap.style.display = settings.guard ? 'block' : 'none';
+      }
+    }
+
+    function onSettingsChanged() {
+      settings.guard = document.getElementById('guardToggle').checked;
+      settings.leadHours = parseInt(document.getElementById('leadHoursSelect').value, 10);
+      settings.probThreshold = parseInt(document.getElementById('probThresholdSlider').value, 10);
+      settings.eveningRemind = document.getElementById('eveningRemindToggle').checked;
+      settings.nightDnd = document.getElementById('nightDndToggle').checked;
+      settings.ongoingBar = document.getElementById('ongoingBarToggle').checked;
+
+      document.getElementById('probThresholdDisplay').textContent = settings.probThreshold + '%';
+      document.getElementById('lblProbThresh').textContent = settings.probThreshold;
+      syncGuardSwitchUI();
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+      } catch (e) {}
+
+      renderWeatherUI();
+      syncWithAndroidNative();
+    }
+
+    function syncWithAndroidNative() {
+      try {
+        const loc = getActiveLocation();
+        const leadH = settings.leadHours || 2;
+        const thresh = settings.probThreshold || 50;
+        const maxProb = Math.max(...weatherData.hourly24.prob.slice(0, leadH + 1));
+        const safe = maxProb < thresh;
+        const badge = safe ? '☀️ 适宜晾晒' : `🌧️ 快收衣(${maxProb}%)`;
+        const dynPlan = computeDynamicPlanSummaries();
+        const footer = dynPlan.ongoingFooter;
+
+        const hoursArr = [];
+        for (let i = 0; i < 6 && i < weatherData.hourly24.time.length; i++) {
+          const p = weatherData.hourly24.prob[i];
+          const t = Math.round(weatherData.hourly24.temp ? weatherData.hourly24.temp[i] : 18);
+          hoursArr.push({
+            time: i === 0 ? '现在' : weatherData.hourly24.time[i],
+            icon: p >= thresh ? '🌧️' : (p >= 25 ? '⛅' : '☀️'),
+            temp: t + '°',
+            prob: p
+          });
+        }
+
+        if (window.AndroidBridge) {
+          if (window.AndroidBridge.syncSettings) {
+            window.AndroidBridge.syncSettings(
+              settings.guard,
+              settings.ongoingBar,
+              settings.nightDnd,
+              10,
+              loc.name,
+              badge + ' · 每10分钟巡检'
+            );
+          }
+          if (window.AndroidBridge.syncWidgetData) {
+            window.AndroidBridge.syncWidgetData(
+              loc.name,
+              String(loc.lat),
+              String(loc.lon),
+              badge,
+              safe,
+              footer,
+              JSON.stringify(hoursArr)
+            );
+          }
+        }
+      } catch (e) {}
+    }
+
+    function runScheduledChecks() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const loc = getActiveLocation();
+
+      // Item 6: 18:30 Evening anti-damp / night rain reminder if guard is active
+      if (settings.guard && settings.eveningRemind && h === 18 && m === 30) {
+        postSystemNotify(
+          `🌙 傍晚收衣提醒 · ${getShortLocTitle(loc.name)}`,
+          `天色渐晚湿度升高，您的「正在晾衣」开关仍开启，请记得把外面的衣服收进屋内！`
+        );
+      }
+    }
+
+    function markClothesCollected() {
+      document.getElementById('guardToggle').checked = false;
+      onSettingsChanged();
+      showToast('✓ 已标记收好衣服', '已为您关闭本次「正在晾衣」实时催收开关。');
+    }
+
+    function postSystemNotify(title, body) {
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.postNotification) {
+          window.AndroidBridge.postNotification(title, body);
+        }
+      } catch (e) {}
+      showToast(title, body);
+    }
+
+    function getShortLocTitle(name) {
+      return String(name || '人民广场').replace(/^上海市/, '').replace(/^北京市/, '').replace(/^广州市/, '');
+    }
+
+    function openExternalLink(url) {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openExternalUrl === 'function') {
+          window.AndroidBridge.openExternalUrl(url);
+          return;
+        }
+      } catch (e) {}
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function sendTestSystemNotification() {
+      const loc = getActiveLocation();
+      const shortLoc = getShortLocTitle(loc.name);
+      const leadH = settings.leadHours || 2;
+      const maxProb = Math.max(...weatherData.hourly24.prob.slice(0, leadH + 1));
+      const isDanger = maxProb >= settings.probThreshold;
+      postSystemNotify(
+        `${isDanger ? '🌧️ 收衣提醒' : '☀️ 晾衣实况'} · ${shortLoc}`,
+        `🌡️ 实况：${weatherData.current.temp}°C · 湿度 ${weatherData.current.humidity}% · ${leadH}h降雨概率 ${maxProb}%\n` +
+        `${isDanger ? '⚠️ 建议：即将降雨，请把露天衣物收回室内！' : '✅ 建议：近期晴好无雨，可放心露天晾晒'}`
+      );
+    }
+
+    function pushWeeklyPlanNotification() {
+      const loc = getActiveLocation();
+      const shortLoc = getShortLocTitle(loc.name);
+      const dynPlan = computeDynamicPlanSummaries();
+      postSystemNotify(
+        `📅 7天晾衣指南 · ${shortLoc}`,
+        `🚫 有雨勿晾：${dynPlan.rainSummary}\n` +
+        `✅ 推荐洗晒：${dynPlan.sunSummary}\n` +
+        `🌤️ ${dynPlan.tomorrowShort}`
+      );
+    }
+
+    function openAndroidKeepAlive() {
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.openKeepAliveSettings) {
+          window.AndroidBridge.openKeepAliveSettings();
+          return;
+        }
+      } catch (e) {}
+      showToast('⚙️ 后台保活设置指引', '请在手机「设置 -> 应用管理 -> 晾衣防雨卫士 -> 省电策略/电池」中选择「无限制」，即可保证后台每10分钟稳定巡检。');
+    }
+
+    let toastAutoHideTimer = null;
+    function showToast(title, body) {
+      const modal = document.getElementById('toastModal');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastBody').textContent = body;
+      modal.style.display = 'block';
+      if (toastAutoHideTimer) clearTimeout(toastAutoHideTimer);
+      toastAutoHideTimer = setTimeout(() => {
+        modal.style.display = 'none';
+      }, 2000);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
